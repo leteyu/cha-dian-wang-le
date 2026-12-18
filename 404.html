@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>页面未找到 · 差点忘了</title>
+  <link rel="icon" type="image/svg+xml" href="./assets/app-icon.svg">
+  <link rel="stylesheet" href="./styles.css">
+</head>
+<body>
+  <main class="not-found-wrap">
+    <section class="not-found-card">
+      <div class="card-accent-bar accent-blue"></div>
+      <span class="badge-pill">404 · 页面未找到</span>
+      <h1 class="not-found-title">这一页好像差点忘了</h1>
+      <p class="not-found-desc">你访问的地址不存在或已移动。点击下方按钮返回「差点忘了」官网首页。</p>
+      <a class="btn btn-primary" href="./">返回首页</a>
+    </section>
+  </main>
+  <script>
+    (function () {
+      var saved = null;
+      try { saved = localStorage.getItem("cdwl-theme"); } catch (e) {}
+      var dark = saved ? saved === "dark" : window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches;
+      if (dark) document.documentElement.setAttribute("data-theme", "dark");
+    })();
+  </script>
+</body>
+</html>
