@@ -10,6 +10,9 @@ cha-dian-wang-le-website/
 ├── styles.css                     # 纯色极简画布 + 浅/深色自适应主题样式
 ├── app.js                         # 主题切换、可交互卡包/列表、上滑完成与撤销逻辑
 ├── 404.html                       # 极简风格 404 页面
+├── agreement.html                 # 用户协议（AGC 协议链接可直接指向本页）
+├── privacy.html                   # 隐私政策
+├── legal.css                      # 协议与隐私文档样式（与官网同一套主题）
 ├── .nojekyll                      # 禁用 Jekyll 处理，确保静态文件原样托管
 ├── assets/
 │   └── app-icon.svg               # 极简矢量应用图标与浏览器 Favicon
