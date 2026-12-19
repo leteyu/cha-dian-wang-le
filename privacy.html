@@ -1,0 +1,189 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>隐私政策 · 差点忘了</title>
+  <meta name="description" content="「差点忘了」HarmonyOS NEXT 应用隐私政策">
+  <link rel="icon" type="image/svg+xml" href="./assets/app-icon.svg">
+  <link rel="stylesheet" href="./legal.css">
+  <script>
+    (function () {
+      var saved = null;
+      try { saved = localStorage.getItem("cdwl-theme"); } catch (e) {}
+      var dark = saved ? saved === "dark" : window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches;
+      if (dark) document.documentElement.setAttribute("data-theme", "dark");
+    })();
+  </script>
+</head>
+<body>
+  <header class="site-header">
+    <nav class="glass-nav" aria-label="主导航">
+      <a class="brand" href="./index.html" aria-label="差点忘了首页">
+        <img class="brand-icon" src="./assets/app-icon.svg" alt="" width="28" height="28">
+        <span class="brand-name">差点忘了</span>
+        <span class="brand-ver">v3.0.4</span>
+      </a>
+      <div class="nav-links">
+        <a href="./index.html">首页</a>
+        <a href="./agreement.html">用户协议</a>
+        <a href="./privacy.html" aria-current="page">隐私政策</a>
+      </div>
+      <button class="theme-toggle" id="themeToggle" type="button" aria-label="切换浅色或深色主题">
+        <svg class="icon-sun" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <circle cx="12" cy="12" r="4"></circle>
+          <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"></path>
+        </svg>
+        <svg class="icon-moon" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
+        </svg>
+        <span id="themeLabel">深色</span>
+      </button>
+    </nav>
+  </header>
+
+  <main class="doc-wrap section-container">
+    <article class="doc-card">
+      <div class="card-accent-bar"></div>
+
+      <span class="doc-eyebrow">隐私政策</span>
+      <h1 class="doc-title">「差点忘了」隐私政策</h1>
+      <p class="doc-meta">
+        <span>生效日期：2026 年 12 月 19 日</span>
+        <span>更新日期：2026 年 12 月 19 日</span>
+        <span>适用版本：v3.0.4 及以上</span>
+      </p>
+
+      <div class="notice">
+        <p>「差点忘了」是一款<strong>本地优先、零云端追踪</strong>的应用。我们不需要注册账号，不收集您的个人信息，您的数据始终保存在您的设备上。</p>
+      </div>
+
+      <nav class="doc-toc" aria-label="目录">
+        <div class="doc-toc-title">目录</div>
+        <ol>
+          <li><a href="#p1">我们收集哪些信息</a></li>
+          <li><a href="#p2">信息如何存储</a></li>
+          <li><a href="#p3">信息如何被使用</a></li>
+          <li><a href="#p4">第三方服务说明</a></li>
+          <li><a href="#p5">权限说明</a></li>
+          <li><a href="#p6">信息的共享、转让与公开披露</a></li>
+          <li><a href="#p7">您的权利</a></li>
+          <li><a href="#p8">未成年人保护</a></li>
+          <li><a href="#p9">政策更新</a></li>
+          <li><a href="#p10">联系我们</a></li>
+        </ol>
+      </nav>
+
+      <h2 id="p1">1. 我们收集哪些信息</h2>
+      <p>本应用<strong>不主动收集任何可识别您个人身份的信息</strong>。以下信息仅用于实现对应功能，且均保存在您的设备本地：</p>
+      <ul>
+        <li><strong>任务与考试数据</strong>：您手动创建或同步得到的任务标题、分类、截止时间、完成状态等；</li>
+        <li><strong>学习通同步凭证</strong>：您主动填写的学习通账号凭证，仅用于与超星学习通进行本地同步请求；</li>
+        <li><strong>应用偏好设置</strong>：深浅色主题、视图模式等设置项。</li>
+      </ul>
+      <p>我们不收集：您的姓名、手机号、邮箱、通讯录、位置信息、设备唯一标识符（IMEI / OAID 等）、剪贴板内容，也不进行任何用户行为分析或广告画像。</p>
+
+      <h2 id="p2">2. 信息如何存储</h2>
+      <ul>
+        <li>所有数据均存储于您的设备本地应用沙箱内，未加密的普通偏好设置通过系统首选项保存；</li>
+        <li>学习通凭证等敏感信息通过系统安全存储能力保存在本地；</li>
+        <li>本应用<strong>不设有任何云端服务器</strong>，不会将您的任务数据或凭证上传至我们或第三方；</li>
+        <li>数据保存期限：只要您未卸载应用或清除应用数据，数据将一直保留在本地；卸载或清除数据后即被永久删除，无法恢复。</li>
+      </ul>
+
+      <h2 id="p3">3. 信息如何被使用</h2>
+      <p>本地数据仅用于：</p>
+      <ul>
+        <li>在界面中展示您的任务、考试与提醒；</li>
+        <li>按您设定的时间触发系统日历与系统通知提醒；</li>
+        <li>在您主动操作时与超星学习通进行数据同步；</li>
+        <li>在您主动导出时生成 JSON 备份文件。</li>
+      </ul>
+      <p>我们不会将您的数据用于广告、推荐、统计或任何与上述目的无关的用途。</p>
+
+      <h2 id="p4">4. 第三方服务说明</h2>
+      <p>本应用不含任何第三方 SDK（无广告 SDK、无统计 SDK、无推送 SDK、无地图 SDK）。</p>
+      <p>当您使用「超星学习通同步」功能时，应用会直接与超星学习通官方服务通信。该通信由您主动发起，相关数据处理同时受超星学习通平台隐私政策约束，建议您查阅其官方说明。</p>
+
+      <h2 id="p5">5. 权限说明</h2>
+      <p>本应用仅在其功能所必需的范围内申请系统权限，且所有权限均需您明确授权后才会生效：</p>
+      <ul>
+        <li><strong>日历与提醒权限</strong>：用于将任务写入系统日历并设置系统级提醒；</li>
+        <li><strong>通知权限</strong>：用于发送截止时间提醒；</li>
+        <li><strong>网络权限</strong>：仅在您使用学习通同步功能时访问网络；</li>
+        <li><strong>文件读写权限</strong>：仅在您主动导出或导入 JSON 备份文件时使用。</li>
+      </ul>
+      <p>您可以随时在系统设置中撤回上述授权，撤回后对应功能将无法使用，但不影响其他本地功能。</p>
+
+      <h2 id="p6">6. 信息的共享、转让与公开披露</h2>
+      <p>由于本应用不收集、不上传您的任何个人信息，我们不存在向任何第三方共享、转让或公开披露您个人信息的情形。除法律法规明确要求或有权机关依法要求外，我们不会向任何第三方提供您的数据。</p>
+
+      <h2 id="p7">7. 您的权利</h2>
+      <p>依据《中华人民共和国个人信息保护法》等相关法律法规，您对您的个人信息享有查阅、复制、更正、删除等权利。在本应用中，您可以直接：</p>
+      <ul>
+        <li>在应用内随时查看、修改、删除您的任务与考试数据；</li>
+        <li>通过「本地备份」功能导出您的全部数据副本；</li>
+        <li>通过卸载应用或清除应用数据，一次性删除全部本地数据；</li>
+        <li>在系统设置中撤回已授予的权限。</li>
+      </ul>
+
+      <h2 id="p8">8. 未成年人保护</h2>
+      <p>若您为未满十四周岁的未成年人，请在监护人陪同与指导下阅读本政策并使用本应用。由于本应用不收集任何个人信息，不会对未成年人个人信息安全造成额外风险。</p>
+
+      <h2 id="p9">9. 政策更新</h2>
+      <p>我们可能会不时更新本隐私政策。更新后的政策将在本页面发布并更新「更新日期」；若变更涉及您的重要权益，我们会在应用内或版本更新说明中显著提示。建议您定期查阅本页面以了解最新内容。</p>
+
+      <h2 id="p10">10. 联系我们</h2>
+      <p>如您对本隐私政策或您的数据保护有任何疑问、意见或投诉，可通过以下方式联系我们：</p>
+      <ul>
+        <li>GitHub 仓库 Issues：<a class="link" href="https://github.com/leteyu/cha-dian-wang-le/issues" target="_blank" rel="noopener noreferrer">github.com/leteyu/cha-dian-wang-le/issues</a></li>
+        <li>项目主页：<a class="link" href="https://github.com/leteyu/cha-dian-wang-le" target="_blank" rel="noopener noreferrer">github.com/leteyu/cha-dian-wang-le</a></li>
+      </ul>
+      <p>我们将在收到反馈后的 15 个工作日内予以回复。</p>
+
+      <div class="doc-footer-links">
+        <a class="btn btn-primary" href="./index.html">返回首页</a>
+        <a class="btn btn-secondary" href="./agreement.html">查看用户协议</a>
+      </div>
+    </article>
+  </main>
+
+  <footer class="site-footer section-container">
+    <div class="footer-inner">
+      <div class="footer-brand">
+        <img src="./assets/app-icon.svg" alt="" width="22" height="22">
+        <span>差点忘了 · HarmonyOS NEXT v3.0.4</span>
+      </div>
+      <div class="footer-links">
+        <a href="./agreement.html">用户协议</a>
+        <a href="./privacy.html">隐私政策</a>
+        <a href="https://github.com/leteyu/cha-dian-wang-le" target="_blank" rel="noopener noreferrer">GitHub</a>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    (function () {
+      var toggle = document.getElementById("themeToggle");
+      var label = document.getElementById("themeLabel");
+      function syncLabel() {
+        var dark = document.documentElement.getAttribute("data-theme") === "dark";
+        if (label) label.textContent = dark ? "浅色" : "深色";
+      }
+      syncLabel();
+      if (toggle) {
+        toggle.addEventListener("click", function () {
+          var dark = document.documentElement.getAttribute("data-theme") === "dark";
+          if (dark) {
+            document.documentElement.removeAttribute("data-theme");
+          } else {
+            document.documentElement.setAttribute("data-theme", "dark");
+          }
+          try { localStorage.setItem("cdwl-theme", dark ? "light" : "dark"); } catch (e) {}
+          syncLabel();
+        });
+      }
+    })();
+  </script>
+</body>
+</html>
