@@ -82,9 +82,10 @@
       stateText: "考试进行中",
       detail: "开考 12月3日 20:30 · 交卷 12月29日 08:00",
       dueShort: "考试进行中",
-      frame: "lavender",
+      frame: "sky",
       urgent: false,
       pinned: true,
+      progress: 25,
       bucket: "exam",
       done: false,
     },
@@ -101,6 +102,7 @@
       frame: "coral",
       urgent: true,
       pinned: false,
+      progress: 0,
       bucket: "overdue",
       done: false,
     },
@@ -114,9 +116,10 @@
       stateText: "已逾期 5 天",
       detail: "截止 12月17日 11:34",
       dueShort: "已逾期 5 天",
-      frame: "apricot",
+      frame: "cream",
       urgent: true,
       pinned: false,
+      progress: 50,
       bucket: "overdue",
       done: false,
     },
@@ -130,9 +133,10 @@
       stateText: "今日到期",
       detail: "今天 23:59 截止 · 第五章 传输层",
       dueShort: "剩 3 小时",
-      frame: "sky",
+      frame: "lavender",
       urgent: true,
       pinned: false,
+      progress: 75,
       bucket: "today",
       done: false,
     },
@@ -234,6 +238,11 @@
   const quickAddTitle = document.getElementById("quickAddTitle");
   const quickAddCategory = document.getElementById("quickAddCategory");
   const quickAddDue = document.getElementById("quickAddDue");
+
+  const phoneDetailOverlay = document.getElementById("phoneDetailOverlay");
+  const phoneDetailBody = document.getElementById("phoneDetailBody");
+  const detailBackBtn = document.getElementById("detailBackBtn");
+  let activeDetailTaskId = null;
 
   function cloneTasks(list) {
     return list.map(function (item) {
@@ -399,8 +408,8 @@
 
     if (gestureHint) {
       gestureHint.textContent = card.isHero
-        ? "左右切换查看卡片 · 上滑卡片即可完成"
-        : "上滑卡片标记完成 · 轻点底部「全部」切换状态";
+        ? "左右切换查看卡片 · 轻点任务卡 90° 展开详情"
+        : "轻点卡片 90° 展开详情 · 上滑即可完成";
     }
 
     if (card.isHero) {
@@ -456,10 +465,15 @@
         "</p>" +
         "</div>" +
         '<div class="pass-foot">' +
+        '<div class="pass-progress-track"><div class="pass-progress-fill" style="width:' +
+        (typeof card.progress === "number" ? card.progress : 25) +
+        '%"></div></div>' +
+        '<div class="pass-foot-row">' +
         '<span class="pass-countdown">' +
         escapeHtml(card.dueShort) +
         "</span>" +
-        '<button class="phone-ink-btn" type="button" data-action="complete-card">标记完成</button>' +
+        '<span class="pass-tap-hint">轻点详情 · ↑完成</span>' +
+        "</div>" +
         "</div>" +
         '<div class="pass-complete-overlay" aria-hidden="true">' +
         '<svg viewBox="0 0 24 24" width="36" height="36" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"></path></svg>' +
@@ -589,11 +603,132 @@
           currentCardIndex = (currentCardIndex - 1 + totalCards) % totalCards;
         }
         renderCarousel();
+      } else if (!card.isHero && Math.abs(dx) < 10 && Math.abs(dy) < 10) {
+        openCardDetail(card.id);
       }
     }
 
     cardEl.addEventListener("pointerup", finishDrag);
     cardEl.addEventListener("pointercancel", finishDrag);
+  }
+
+  /* -------- 3.1b 90° 卡片详情展开演示 -------- */
+  function renderCardDetail() {
+    if (!phoneDetailBody || !activeDetailTaskId) return;
+    const task = tasks.find(function (t) {
+      return t.id === activeDetailTaskId;
+    });
+    if (!task) {
+      closeCardDetail();
+      return;
+    }
+    const prog = typeof task.progress === "number" ? task.progress : 0;
+    const stops = [0, 25, 50, 75, 100];
+    phoneDetailBody.innerHTML =
+      '<div class="detail-hero-card frame-' +
+      escapeHtml(task.frame || "sky") +
+      '">' +
+      '<div class="detail-hero-top">' +
+      '<span class="detail-hero-pill">' +
+      escapeHtml(task.kindLabel + " · " + task.course) +
+      "</span>" +
+      '<span class="pass-spark" aria-hidden="true">✦</span>' +
+      "</div>" +
+      '<h3 class="detail-hero-title">' +
+      escapeHtml(task.title) +
+      "</h3>" +
+      '<div class="pass-progress-track"><div class="pass-progress-fill" style="width:' +
+      prog +
+      '%"></div></div>' +
+      '<div class="detail-hero-foot"><span>' +
+      escapeHtml(task.detail) +
+      "</span><span>" +
+      prog +
+      "%</span></div>" +
+      "</div>" +
+      '<div class="detail-status-heading">' +
+      escapeHtml(task.stateText) +
+      "</div>" +
+      '<div class="detail-hub-grid">' +
+      '<button class="detail-hub-btn" type="button" data-detail-act="info"><span class="detail-hub-ico">i</span><span>卡片信息</span></button>' +
+      '<button class="detail-hub-btn" type="button" data-detail-act="focus"><span class="detail-hub-ico ico-blue">⏱</span><span>专注 25m</span></button>' +
+      '<button class="detail-hub-btn' +
+      (task.pinned ? " is-active" : "") +
+      '" type="button" data-detail-act="pin"><span class="detail-hub-ico ico-amber">★</span><span>' +
+      (task.pinned ? "已置顶" : "置顶") +
+      "</span></button>" +
+      '<button class="detail-hub-btn" type="button" data-detail-act="done"><span class="detail-hub-ico ico-teal">✓</span><span>标记完成</span></button>' +
+      "</div>" +
+      '<div class="detail-progress-pills">' +
+      stops
+        .map(function (v) {
+          return (
+            '<button class="detail-prog-pill' +
+            (prog === v ? " is-active" : "") +
+            '" type="button" data-prog="' +
+            v +
+            '">' +
+            v +
+            "%</button>"
+          );
+        })
+        .join("") +
+      "</div>" +
+      '<div class="detail-ops-card">' +
+      '<div class="detail-ops-row"><span>课程来源</span><strong>' +
+      escapeHtml(task.course) +
+      "</strong></div>" +
+      '<div class="detail-ops-row"><span>当前状态</span><strong>' +
+      escapeHtml(task.status) +
+      " · " +
+      escapeHtml(task.dueShort) +
+      "</strong></div>" +
+      '<div class="detail-ops-row"><span>防误操作保护</span><strong>仅在详情页修改</strong></div>' +
+      "</div>";
+
+    phoneDetailBody.querySelectorAll("[data-prog]").forEach(function (btn) {
+      btn.addEventListener("click", function () {
+        task.progress = Number(btn.getAttribute("data-prog"));
+        renderCardDetail();
+        renderCarousel();
+      });
+    });
+
+    phoneDetailBody.querySelectorAll("[data-detail-act]").forEach(function (btn) {
+      btn.addEventListener("click", function () {
+        const act = btn.getAttribute("data-detail-act");
+        if (act === "pin") {
+          task.pinned = !task.pinned;
+          renderCardDetail();
+          renderAll();
+        } else if (act === "focus") {
+          showHintToast("已开启「" + task.title + "」25 分钟专注");
+        } else if (act === "info") {
+          showHintToast("学习通只读同步 · 数据仅存于本机");
+        } else if (act === "done") {
+          closeCardDetail();
+          completeTask(task.id);
+        }
+      });
+    });
+  }
+
+  function openCardDetail(taskId) {
+    if (!phoneDetailOverlay) return;
+    closeMenus();
+    activeDetailTaskId = taskId;
+    renderCardDetail();
+    phoneDetailOverlay.hidden = false;
+  }
+
+  function closeCardDetail() {
+    if (!phoneDetailOverlay) return;
+    phoneDetailOverlay.hidden = true;
+    activeDetailTaskId = null;
+  }
+
+  if (detailBackBtn) {
+    detailBackBtn.addEventListener("click", closeCardDetail);
   }
 
   /* -------- 3.2 清单（全部卡片） -------- */
@@ -1061,6 +1196,8 @@
     if (e.key === "Escape") {
       if (lightbox && !lightbox.hidden) {
         closeLightbox();
+      } else if (phoneDetailOverlay && !phoneDetailOverlay.hidden) {
+        closeCardDetail();
       } else if (openMenu) {
         closeMenus();
       }
