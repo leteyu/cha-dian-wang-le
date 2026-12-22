@@ -7,9 +7,9 @@
   <title>差点忘了 · 极简学习任务与考试提醒（HarmonyOS NEXT v3.4.3 / Android v5.0.3）</title>
   <meta name="description" content="差点忘了是一款本机运行的学习任务与考试提醒工具：Apple Studio 冷画布上的六色流光液态玻璃卡片、90° 丝滑卡片详情展开、卡包 / 清单 / 全部 / 工具四槽液态玻璃胶囊 Dock、上滑完成、超星学习通只读同步与本地定时提醒。提供 HarmonyOS NEXT（v3.4.3）与 Android 版（v5.0.3）。">
   <meta name="keywords" content="差点忘了,学习通,超星,作业提醒,考试倒计时,任务管理,HarmonyOS NEXT,Android,鸿蒙,液态玻璃,学习任务提醒">
-  <meta name="theme-color" id="themeColorMeta" content="#F4F6FA">
-  <meta name="theme-color" media="(prefers-color-scheme: light)" content="#F4F6FA">
-  <meta name="theme-color" media="(prefers-color-scheme: dark)" content="#0A0C12">
+  <meta name="theme-color" id="themeColorMeta" content="#FCF9F7">
+  <meta name="theme-color" media="(prefers-color-scheme: light)" content="#FCF9F7">
+  <meta name="theme-color" media="(prefers-color-scheme: dark)" content="#141210">
   <link rel="canonical" href="https://leteyu.github.io/cha-dian-wang-le/">
   <meta property="og:title" content="差点忘了 · Apple Studio 级极简学习任务与考试提醒">
   <meta property="og:description" content="重要截止，再也不会差点忘了。Apple Studio 冷画布、六色流光液态玻璃卡片、90° 详情展开、四槽胶囊 Dock 与学习通只读同步，数据只存在你的设备上。">
@@ -38,7 +38,7 @@
       var dark = saved ? saved === "dark" : window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches;
       if (dark) document.documentElement.setAttribute("data-theme", "dark");
       var meta = document.getElementById("themeColorMeta");
-      if (meta) meta.setAttribute("content", dark ? "#0A0C12" : "#F4F6FA");
+      if (meta) meta.setAttribute("content", dark ? "#141210" : "#FCF9F7");
     })();
   </script>
 </head>
@@ -98,60 +98,45 @@
   </header>
 
   <main>
-    <!-- Hero Section -->
-    <section class="hero section-container">
-      <div class="hero-copy reveal">
-        <div class="badge-pill badge-studio">
-          <span class="badge-dot" aria-hidden="true"></span>
-          <span>双端旗舰重构 · HarmonyOS NEXT v3.4.3 · Android v5.0.3</span>
-        </div>
+    <!-- Editorial Tactile Hero Section (Craft Warm Paper + Sky Stage + Real Product) -->
+    <section class="hero-editorial section-container">
+      <div class="hero-editorial-stage reveal">
+        <!-- Layered daylight sky & torn-paper material backdrop (decorative, zero text overlap) -->
+        <div class="hero-sky-field" aria-hidden="true"></div>
+        <svg class="hero-paper-collage" viewBox="0 0 1200 220" preserveAspectRatio="none" aria-hidden="true">
+          <path class="paper-strip-back" d="M0,128 L38,118 L74,132 L116,115 L158,129 L204,114 L248,128 L296,116 L342,130 L394,118 L442,132 L492,120 L544,134 L598,118 L652,132 L706,114 L760,128 L814,112 L868,126 L924,114 L980,128 L1038,116 L1096,130 L1152,118 L1200,126 L1200,220 L0,220 Z" />
+          <path class="paper-strip-warm" d="M740,148 C830,118 935,102 1040,110 C1105,115 1158,128 1200,138 L1200,220 L700,220 Z" />
+          <path class="paper-strip-front" d="M0,164 C160,144 310,152 470,164 C640,176 820,154 990,158 C1080,160 1148,168 1200,174 L1200,220 L0,220 Z" />
+        </svg>
 
-        <h1 class="hero-title">重要截止，<br><span class="hero-title-accent">再也不会差点忘了</span></h1>
-
-        <p class="hero-subtitle">
-          完全运行在本机的学习任务与考试提醒工具。在 <strong>Apple Studio 冷画布</strong> 上以<strong>六色流光液态玻璃卡片</strong>排布每一项任务，轻点即 90° 丝滑展开详情防误触，配合四槽液态玻璃胶囊 Dock 与超星学习通只读同步，让每个截止时间都清晰从容。
-        </p>
-
-        <div class="hero-actions">
-          <a class="btn btn-primary" href="https://gh-proxy.com/https://github.com/leteyu/cha-dian-wang-le-app/releases/download/v5.0.3/chadianwangle-v5.0.3-signed.apk" target="_blank" rel="noopener noreferrer">
-            <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M13 2L3 14h7l-1 8 10-12h-7l1-8z"></path></svg>
-            一键加速下载 APK
-          </a>
-          <a class="btn btn-secondary" href="https://github.com/leteyu/cha-dian-wang-le-app/releases/download/v5.0.3/chadianwangle-v5.0.3-signed.apk" target="_blank" rel="noopener noreferrer">
-            <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12"></path><path d="M7 10l5 5 5-5"></path><path d="M5 21h14"></path></svg>
-            GitHub 直链
-          </a>
-          <a class="btn btn-secondary" href="https://github.com/leteyu/cha-dian-wang-le-app" target="_blank" rel="noopener noreferrer">
-            <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.87a3.37 3.37 0 0 0-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0 0 20 4.77 5.07 5.07 0 0 0 19.91 1S18.73.65 16 2.48a13.38 13.38 0 0 0-7 0C6.27.65 5.09 1 5.09 1A5.07 5.07 0 0 0 5 4.77a5.44 5.44 0 0 0-1.5 3.78c0 5.42 3.3 6.61 6.44 7A3.37 3.37 0 0 0 9 18.13V22"></path></svg>
-            双端源码
-          </a>
-        </div>
-
-        <div class="hero-specs" aria-label="核心规格">
-          <div class="spec-item">
-            <span class="spec-value">v3.4.3</span>
-            <span class="spec-label">HarmonyOS NEXT</span>
+        <div class="hero-copy">
+          <div class="badge-pill badge-studio">
+            <span class="badge-dot" aria-hidden="true"></span>
+            <span>HarmonyOS NEXT v3.4.3 · Android v5.0.3</span>
           </div>
-          <div class="spec-divider" aria-hidden="true"></div>
-          <div class="spec-item">
-            <span class="spec-value">v5.0.3</span>
-            <span class="spec-label">Android 8.0+</span>
-          </div>
-          <div class="spec-divider" aria-hidden="true"></div>
-          <div class="spec-item">
-            <span class="spec-value">90° 展开</span>
-            <span class="spec-label">流光玻璃卡片</span>
-          </div>
-          <div class="spec-divider" aria-hidden="true"></div>
-          <div class="spec-item">
-            <span class="spec-value">零追踪</span>
-            <span class="spec-label">数据只在本机</span>
+
+          <h1 class="hero-title">重要截止，<br>再也不会差点忘了</h1>
+
+          <p class="hero-subtitle">
+            完全运行在本机的学习任务与考试提醒工具。流光冰晶卡片、90° 丝滑详情展开与学习通只读同步，让每个截止时间都清晰从容。
+          </p>
+
+          <div class="hero-actions">
+            <a class="btn btn-primary" href="https://gh-proxy.com/https://github.com/leteyu/cha-dian-wang-le-app/releases/download/v5.0.3/chadianwangle-v5.0.3-signed.apk" target="_blank" rel="noopener noreferrer">
+              <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M13 2L3 14h7l-1 8 10-12h-7l1-8z"></path></svg>
+              一键加速下载 APK
+            </a>
+            <a class="btn btn-secondary" href="https://github.com/leteyu/cha-dian-wang-le-app/releases/download/v5.0.3/chadianwangle-v5.0.3-signed.apk" target="_blank" rel="noopener noreferrer">
+              GitHub 直链
+            </a>
+            <a class="btn btn-secondary" href="https://github.com/leteyu/cha-dian-wang-le-app" target="_blank" rel="noopener noreferrer">
+              双端源码
+            </a>
           </div>
         </div>
-      </div>
 
-      <!-- Interactive Phone Mockup -->
-      <div class="hero-stage reveal" id="interactive-demo">
+        <!-- Interactive Phone Mockup rising from tactile paper stage -->
+        <div class="hero-stage" id="interactive-demo">
         <div class="phone-shell" aria-label="差点忘了可交互演示手机">
           <div class="phone-screen">
             <!-- Status Bar -->
@@ -336,6 +321,31 @@
           </div>
         </div>
       </div>
+
+      <!-- Editorial 3-Column Index Strip (Craft 01 / 02 / 03 cadence) -->
+      <div class="hero-editorial-index reveal" aria-label="核心亮点索引">
+        <div class="editorial-index-item">
+          <span class="editorial-num">01</span>
+          <div>
+            <strong>超通透冰晶卡包</strong>
+            <span>六色虹彩玻璃 · 5 级线性马达</span>
+          </div>
+        </div>
+        <div class="editorial-index-item">
+          <span class="editorial-num">02</span>
+          <div>
+            <strong>90° 零闪烁详情展开</strong>
+            <span>任务详情置顶 · 防误操作保护</span>
+          </div>
+        </div>
+        <div class="editorial-index-item">
+          <span class="editorial-num">03</span>
+          <div>
+            <strong>本机运行 · 零追踪</strong>
+            <span>同内核只读同步 · 数据只存本机</span>
+          </div>
+        </div>
+      </div>
     </section>
 
     <!-- Core Features Bento Grid -->
@@ -454,8 +464,8 @@
         </figure>
 
         <figure class="shot-card reveal">
-          <button class="shot-btn" type="button" data-shot="./assets/shots/android-list.jpg" data-caption="Android v5.0.1 · 任务清单：学习通 9010 安全验证横幅、分类计数与已归档">
-            <img src="./assets/shots/android-list.jpg" alt="差点忘了 Android v5.0.1 任务清单页：顶部学习通安全验证提示，全部分类与待办归档计数" width="640" height="1515" loading="lazy">
+          <button class="shot-btn" type="button" data-shot="./assets/shots/android-list.jpg" data-caption="Android v5.0.3 · 任务清单：学习通 9010 安全验证横幅、分类计数与已归档">
+            <img src="./assets/shots/android-list.jpg" alt="差点忘了 Android v5.0.3 任务清单页：顶部学习通安全验证提示，全部分类与待办归档计数" width="640" height="1515" loading="lazy">
           </button>
           <figcaption>
             <strong>全部卡片清单</strong>
@@ -464,7 +474,7 @@
         </figure>
       </div>
 
-      <p class="shots-note reveal">HarmonyOS NEXT v3.4.3 与 Android v5.0.1 双端源码及最新动态均托管于 <a class="inline-link" href="https://github.com/leteyu/cha-dian-wang-le-app" target="_blank" rel="noopener noreferrer">cha-dian-wang-le-app</a> 仓库。</p>
+      <p class="shots-note reveal">HarmonyOS NEXT v3.4.3 与 Android v5.0.3 双端源码及最新动态均托管于 <a class="inline-link" href="https://github.com/leteyu/cha-dian-wang-le-app" target="_blank" rel="noopener noreferrer">cha-dian-wang-le-app</a> 仓库。</p>
     </section>
 
     <!-- Design Language Section -->
@@ -524,7 +534,7 @@
       <div class="section-head reveal">
         <span class="section-eyebrow">版本动态</span>
         <h2 class="section-title">两个平台，同一套旗舰标准</h2>
-        <p class="section-desc">HarmonyOS NEXT v3.4.3 与 Android v5.0.1 现已统一托管于 <code>leteyu/cha-dian-wang-le-app</code>，共用同一套 Apple Studio 设计语言与超星学习通只读同步引擎。</p>
+        <p class="section-desc">HarmonyOS NEXT v3.4.3 与 Android v5.0.3 现已统一托管于 <code>leteyu/cha-dian-wang-le-app</code>，共用同一套 Apple Studio 设计语言与超星学习通只读同步引擎。</p>
       </div>
 
       <div class="release-layout">
@@ -701,7 +711,7 @@
 
         <details class="faq-item reveal">
           <summary>Android 版和 HarmonyOS 版有什么区别？</summary>
-          <p>两者功能定位与旗舰视觉完全一致：Apple Studio 冷画布、六色流光液态玻璃卡片、90° 卡片详情展开、四槽液态玻璃胶囊 Dock、学习通只读同步、本地提醒、专注计时与 JSON 备份。HarmonyOS NEXT 版 v3.4.3 基于 ArkTS / ArkUI 原生编写，Android 版 v5.0.1 为独立签名安装包；两者源码与安装包均已统一归档在 <a class="inline-link" href="https://github.com/leteyu/cha-dian-wang-le-app" target="_blank" rel="noopener noreferrer">cha-dian-wang-le-app</a> 仓库。</p>
+          <p>两者功能定位与旗舰视觉完全一致：Apple Studio 冷画布、六色流光液态玻璃卡片、90° 卡片详情展开、四槽液态玻璃胶囊 Dock、学习通只读同步、本地提醒、专注计时与 JSON 备份。HarmonyOS NEXT 版 v3.4.3 基于 ArkTS / ArkUI 原生编写，Android 版 v5.0.3 为独立签名安装包；两者源码与安装包均已统一归档在 <a class="inline-link" href="https://github.com/leteyu/cha-dian-wang-le-app" target="_blank" rel="noopener noreferrer">cha-dian-wang-le-app</a> 仓库。</p>
         </details>
       </div>
     </section>

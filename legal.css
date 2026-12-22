@@ -8,16 +8,16 @@
     "SF Pro Display", "Hiragino Sans GB", "Microsoft YaHei", sans-serif;
   --font-mono: ui-monospace, "SF Mono", SFMono-Regular, Menlo, Consolas, monospace;
 
-  --bg-page: #F4F5F7;
+  --bg-page: #FCF9F7;
   --bg-surface: #FFFFFF;
-  --bg-tonal: #ECEEF2;
+  --bg-tonal: #F2ECE6;
 
-  --text-primary: #1F1F1F;
-  --text-secondary: #444746;
-  --text-muted: #747775;
+  --text-primary: #1C1917;
+  --text-secondary: #57534E;
+  --text-muted: #78716C;
 
-  --border-hairline: rgba(15, 23, 42, 0.08);
-  --border-strong: rgba(15, 23, 42, 0.14);
+  --border-hairline: rgba(28, 25, 23, 0.08);
+  --border-strong: rgba(28, 25, 23, 0.15);
 
   --accent-blue: #0B57D0;
   --accent-blue-soft: #E8F0FE;
@@ -36,9 +36,9 @@
 }
 
 [data-theme="dark"] {
-  --bg-page: #0E1014;
-  --bg-surface: #181B21;
-  --bg-tonal: #1F232B;
+  --bg-page: #141210;
+  --bg-surface: #1D1A17;
+  --bg-tonal: #26221E;
 
   --text-primary: #E8EAED;
   --text-secondary: #B9BDC4;
