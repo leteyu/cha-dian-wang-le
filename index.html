@@ -4,15 +4,15 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>差点忘了 · 极简学习任务与考试提醒（HarmonyOS NEXT v3.4.2 / Android v5.0.0）</title>
-  <meta name="description" content="差点忘了是一款本机运行的学习任务与考试提醒工具：只读同步超星学习通作业、考试、章节与通知，卡片票夹视图、上滑完成、本地定时提醒、考试日历与专注计时。提供 HarmonyOS NEXT（v3.4.2）与 Android 原生版（v5.0.0）。">
+  <meta name="description" content="差点忘了是一款本机运行的学习任务与考试提醒工具：只读同步超星学习通作业、考试、章节与通知，暖纸感画布上的六色装帧卡片、卡包 / 清单 / 全部 / 工具四槽胶囊 Dock、上滑完成、本地定时提醒、考试日历与 7 日趋势。提供 HarmonyOS NEXT（v3.4.2）与 Android 原生版（v5.0.0）。">
   <meta name="keywords" content="差点忘了,学习通,超星,作业提醒,考试倒计时,任务管理,HarmonyOS NEXT,Android,鸿蒙,学习任务提醒">
-  <meta name="theme-color" content="#F4F5F7">
+  <meta name="theme-color" content="#F4F6FA">
   <link rel="canonical" href="https://leteyu.github.io/cha-dian-wang-le/">
   <meta property="og:title" content="差点忘了 · 极简学习任务与考试提醒">
-  <meta property="og:description" content="重要截止，再也不会差点忘了。学习通只读同步、票卡视图、本地提醒与考试日历，数据只存在你的设备上。">
+  <meta property="og:description" content="重要截止，再也不会差点忘了。学习通只读同步、六色装帧卡片、四槽胶囊 Dock 与本地提醒，数据只存在你的设备上。">
   <meta property="og:type" content="website">
   <meta property="og:url" content="https://leteyu.github.io/cha-dian-wang-le/">
-  <meta property="og:image" content="https://leteyu.github.io/cha-dian-wang-le/assets/shots/deck-light.jpg">
+  <meta property="og:image" content="https://leteyu.github.io/cha-dian-wang-le/assets/shots/harmony-deck.jpg">
   <meta name="twitter:card" content="summary_large_image">
   <link rel="icon" type="image/svg+xml" href="./assets/app-icon.svg">
   <link rel="stylesheet" href="./styles.css">
@@ -24,7 +24,7 @@
     "operatingSystem": "HarmonyOS NEXT, Android",
     "applicationCategory": "EducationalApplication",
     "softwareVersion": "3.4.2 / 5.0.0",
-    "description": "本机运行的学习任务与考试提醒工具，支持超星学习通只读同步、票卡视图、本地提醒与考试日历。",
+    "description": "本机运行的学习任务与考试提醒工具，支持超星学习通只读同步、六色装帧卡片、四槽胶囊 Dock、本地提醒与考试日历。",
     "offers": { "@type": "Offer", "price": "0", "priceCurrency": "CNY" }
   }
   </script>
@@ -104,7 +104,7 @@
         <h1 class="hero-title">重要截止，<br>再也不会差点忘了</h1>
 
         <p class="hero-subtitle">
-          一款完全运行在本机的学习任务与考试提醒工具。只读同步超星学习通的作业、考试、章节与通知，用克制的纯色画布、大字号倒计时票卡与上滑即完成的手势，让每一个截止时间都清晰从容。
+          一款完全运行在本机的学习任务与考试提醒工具。只读同步超星学习通的作业、考试、章节与通知，把任务放进暖纸感画布上的六色装帧卡片，用卡包 / 清单 / 全部 / 工具四槽胶囊 Dock 与上滑即完成的手势，让每一个截止时间都清晰从容。
         </p>
 
         <div class="hero-actions">
@@ -153,8 +153,8 @@
             <!-- Minimalist App Top Bar -->
             <div class="phone-appbar">
               <div>
-                <div class="phone-app-title">差点忘了</div>
-                <div class="phone-app-sub" id="phoneSubTitle">3 项待办 · 轻拖上滑完成</div>
+                <div class="phone-app-title" id="phoneAppTitle">差点忘了</div>
+                <div class="phone-app-sub" id="phoneSubTitle">优先处理逾期任务</div>
               </div>
               <button class="phone-reset-btn" id="phoneResetBtn" type="button" title="重置演示数据" aria-label="重置演示数据">
                 <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
@@ -164,7 +164,7 @@
               </button>
             </div>
 
-            <!-- Carousel View (卡包) -->
+            <!-- Deck View (卡包) -->
             <div class="phone-view phone-carousel-view" id="phoneCarouselView">
               <div class="carousel-stage" id="carouselStage" aria-live="polite">
                 <!-- Cards rendered by app.js -->
@@ -179,24 +179,39 @@
                   <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18l6-6-6-6"></path></svg>
                 </button>
               </div>
-              <p class="gesture-hint" id="gestureHint">向上拖动任务卡片或点击按钮即可完成</p>
+              <p class="gesture-hint" id="gestureHint">左右切换查看卡片 · 上滑卡片即可完成</p>
             </div>
 
-            <!-- Minimalist List View (票卡) -->
+            <!-- Catalog View (清单 / 全部卡片) -->
             <div class="phone-view phone-list-view" id="phoneListView" hidden>
-              <div class="phone-search-box">
-                <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                  <circle cx="11" cy="11" r="7"></circle>
-                  <path d="M21 21l-4.35-4.35"></path>
-                </svg>
-                <input id="phoneSearchInput" type="search" placeholder="搜索课程、任务或考试…" aria-label="搜索演示任务">
+              <div class="phone-search-row">
+                <div class="phone-search-box">
+                  <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <circle cx="11" cy="11" r="7"></circle>
+                    <path d="M21 21l-4.35-4.35"></path>
+                  </svg>
+                  <input id="phoneSearchInput" type="search" placeholder="搜索课程、任务或考试…" aria-label="搜索演示任务">
+                </div>
+                <span class="phone-multi-btn" aria-hidden="true">多选</span>
               </div>
 
-              <div class="phone-filter-row" id="phoneFilterRow" role="tablist" aria-label="筛选任务类型">
+              <div class="phone-filter-row" id="phoneFilterRow" role="tablist" aria-label="按状态筛选">
                 <button class="filter-chip is-active" data-filter="all" type="button">全部</button>
+                <button class="filter-chip" data-filter="today" type="button">今日到期</button>
+                <button class="filter-chip" data-filter="soon" type="button">48h 临近</button>
                 <button class="filter-chip" data-filter="exam" type="button">考试</button>
-                <button class="filter-chip" data-filter="homework" type="button">作业</button>
+                <button class="filter-chip" data-filter="overdue" type="button">已逾期</button>
+                <button class="filter-chip" data-filter="pinned" type="button">已置顶</button>
               </div>
+
+              <div class="phone-kind-row" id="phoneKindRow" role="tablist" aria-label="只看任务类型">
+                <span class="kind-label">只看</span>
+                <button class="kind-chip is-active" data-kind="all" type="button">全部</button>
+                <button class="kind-chip" data-kind="homework" type="button">作业</button>
+                <button class="kind-chip" data-kind="exam" type="button">考试</button>
+              </div>
+
+              <div class="phone-list-count" id="phoneListCount">4 条待办 · 0 条已归档</div>
 
               <div class="phone-task-list" id="phoneTaskList">
                 <!-- Rows rendered by app.js -->
@@ -209,52 +224,83 @@
               <button class="undo-toast-btn" id="undoToastBtn" type="button">撤销</button>
             </div>
 
-            <!-- Quick Add Sheet (triggered by + orb) -->
+            <!-- Quick Add Sheet (triggered by 工具 → 新建卡片) -->
             <div class="phone-sheet-backdrop" id="phoneSheetBackdrop" hidden>
               <div class="phone-sheet" role="dialog" aria-modal="true" aria-labelledby="sheetTitle">
                 <div class="sheet-handle" aria-hidden="true"></div>
                 <div class="sheet-header">
-                  <h3 id="sheetTitle">新建演示提醒</h3>
+                  <h3 id="sheetTitle">新建卡片</h3>
                   <button class="sheet-close" id="closeSheetBtn" type="button" aria-label="关闭">×</button>
                 </div>
                 <form id="quickAddForm" class="sheet-form">
                   <input id="quickAddTitle" type="text" maxlength="28" placeholder="例如：大学物理随堂测验" required>
                   <div class="sheet-row">
-                    <select id="quickAddCategory" aria-label="任务类型">
+                    <select id="quickAddCategory" aria-label="卡片类型">
                       <option value="homework">作业</option>
                       <option value="exam">考试</option>
                     </select>
                     <input id="quickAddDue" type="text" maxlength="16" value="剩 1 天" aria-label="倒计时标签">
                   </div>
-                  <button class="phone-ink-btn" type="submit">添加到票夹</button>
+                  <button class="phone-ink-btn" type="submit">添加到卡包</button>
                 </form>
               </div>
             </div>
 
-            <!-- Liquid Glass Floating Bottom Nav + Detached + Orb -->
+            <!-- Status / Tools popup menus + scrim -->
+            <div class="dock-scrim" id="dockScrim" hidden></div>
+
+            <div class="dock-menu" id="statusMenu" role="menu" aria-label="切换卡片状态" hidden>
+              <div class="dock-menu-head">
+                <span>切换卡片状态</span>
+                <span class="dock-menu-total" id="statusMenuTotal"></span>
+              </div>
+              <div class="dock-menu-list" id="statusMenuList"></div>
+            </div>
+
+            <div class="dock-menu" id="toolsMenu" role="menu" aria-label="快捷操作" hidden>
+              <div class="dock-menu-head">
+                <span>快捷操作</span>
+                <span class="dock-menu-total">单手直达</span>
+              </div>
+              <div class="dock-menu-list" id="toolsMenuList"></div>
+            </div>
+
+            <!-- Four-slot Liquid Glass Capsule Dock -->
             <div class="phone-dock-wrap">
               <div class="glass-dock" role="tablist" aria-label="应用视图切换">
                 <div class="glass-lens" id="glassLens" aria-hidden="true"></div>
                 <button class="dock-tab is-active" data-tab="carousel" type="button" role="tab" aria-selected="true">
-                  <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                    <rect x="3" y="5" width="18" height="14" rx="3"></rect>
-                    <path d="M3 10h18"></path>
+                  <svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <rect x="3" y="6" width="18" height="12" rx="3"></rect>
+                    <path d="M3 10.5h18"></path>
+                    <path d="M15.5 14.5h2"></path>
                   </svg>
                   <span>卡包</span>
                 </button>
                 <button class="dock-tab" data-tab="list" type="button" role="tab" aria-selected="false">
-                  <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                    <path d="M8 6h13M8 12h13M8 18h13M3 6h.01M3 12h.01M3 18h.01"></path>
+                  <svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <rect x="5" y="4" width="14" height="16" rx="3"></rect>
+                    <path d="M9 9h6M9 12.5h6M9 16h4"></path>
                   </svg>
-                  <span>票卡</span>
+                  <span>清单</span>
+                </button>
+                <button class="dock-tab" id="dockStatusBtn" data-tab="status" type="button" aria-haspopup="true" aria-expanded="false">
+                  <svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <path d="M12 3l1.9 5.1L19 10l-5.1 1.9L12 17l-1.9-5.1L5 10l5.1-1.9L12 3z"></path>
+                    <path d="M18.5 15.5l.9 2.1 2.1.9-2.1.9-.9 2.1-.9-2.1-2.1-.9 2.1-.9.9-2.1z"></path>
+                  </svg>
+                  <span>全部</span>
+                </button>
+                <button class="dock-tab" id="dockToolsBtn" data-tab="tools" type="button" aria-haspopup="true" aria-expanded="false">
+                  <svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <rect x="4" y="4" width="6.5" height="6.5" rx="2"></rect>
+                    <rect x="13.5" y="4" width="6.5" height="6.5" rx="2"></rect>
+                    <rect x="4" y="13.5" width="6.5" height="6.5" rx="2"></rect>
+                    <rect x="13.5" y="13.5" width="6.5" height="6.5" rx="2"></rect>
+                  </svg>
+                  <span>工具</span>
                 </button>
               </div>
-
-              <button class="dock-plus-orb" id="dockPlusBtn" type="button" aria-label="快速新建演示任务">
-                <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                  <path d="M12 5v14M5 12h14"></path>
-                </svg>
-              </button>
             </div>
           </div>
         </div>
@@ -281,7 +327,7 @@
             </svg>
           </div>
           <h3>学习通只读同步</h3>
-          <p>支持官方网页、扫码、账号密码与短信验证码四种登录方式，只读拉取作业、考试、章节进度、讨论、签到与收件箱通知。绝不代签、代答、提交作业或绕过安全验证。</p>
+          <p>支持官方网页、扫码、账号密码与短信验证码四种登录方式，只读拉取作业、考试、章节进度、讨论、签到与通知。「智能同步」增量巡检、「深度全量」彻底重扫；遇到安全验证会提示「学习通需安全验证 · 点此处理」，由你本人在官方页面完成验证后自动恢复。</p>
         </article>
 
         <article class="bento-card reveal">
@@ -292,8 +338,8 @@
               <path d="M3 10h18"></path>
             </svg>
           </div>
-          <h3>卡包与票卡视图</h3>
-          <p>重要考试与临期任务以「今日专注」票卡和票卡列表呈现，可按全部、今日、即将截止、考试、已逾期与学期筛选；轻轻上滑即可标记完成，并支持一键撤销。</p>
+          <h3>卡包与清单</h3>
+          <p>任务以六色装帧卡片在卡包中扇形排布，左右滑动浏览、上滑即可完成并支持撤销；切到清单则是「全部卡片」：支持搜索、多选、全部 / 今日到期 / 48h 临近 / 考试 / 已逾期 / 已置顶筛选，以及按学期、截止时间与只看作业 / 考试细分。</p>
         </article>
 
         <article class="bento-card reveal">
@@ -305,19 +351,19 @@
             </svg>
           </div>
           <h3>本机提醒与考试日历</h3>
-          <p>每日学习汇总提醒与截止前提醒全部在本机生成；考试安排可通过系统日历能力写入独立日历「差点忘了 · 考试安排」，并自动去重、不重复创建。</p>
+          <p>每日学习汇总提醒与任务截止前闹钟提醒全部在本机生成；考试安排可通过系统日历能力写入独立日历「差点忘了 · 考试安排」，并自动去重、不重复创建。</p>
         </article>
 
         <article class="bento-card reveal">
           <div class="card-accent-bar accent-amber"></div>
           <div class="bento-icon icon-amber" aria-hidden="true">
-            <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+            <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
               <circle cx="12" cy="13" r="8"></circle>
               <path d="M12 9v4l2.5 1.5M9 2h6"></path>
             </svg>
           </div>
-          <h3>专注计时与学习统计</h3>
-          <p>25 分钟专注计时器可从任务卡片直接进入，完成后一键推进任务进度；最近 90 天的完成趋势、连续记录天数与分类占比都在本机实时汇总。</p>
+          <h3>7 日趋势与 25m 专注</h3>
+          <p>底部「工具」菜单里可一键打开 7 日趋势：完成率环形、4 项关键指标、近 7 天柱状趋势与分类进度分布，本机保留 90 天；也可以直接开启 25 分钟专注计时，从卡片进入后一键推进任务进度。</p>
         </article>
 
         <article class="bento-card reveal">
@@ -342,7 +388,7 @@
             </svg>
           </div>
           <h3>双端原生</h3>
-          <p>HarmonyOS NEXT 版以 100% ArkTS / ArkUI 编写，兼容 API 24 及以上；Android 原生版 v5.0.0 使用纯原生 Java 视图与弹簧物理引擎，界面不依赖 WebView。</p>
+          <p>HarmonyOS NEXT 版以 100% ArkTS / ArkUI 编写，兼容 API 24 及以上；Android 版为原生安装包，与 HarmonyOS 版共用同一套学习通只读同步逻辑与设计语言。</p>
         </article>
       </div>
     </section>
@@ -352,78 +398,80 @@
       <div class="section-head reveal">
         <span class="section-eyebrow">实机截图</span>
         <h2 class="section-title">看一眼就懂的设计</h2>
-        <p class="section-desc">以下均为 HarmonyOS NEXT 真机截图。点击任意截图可放大查看。</p>
+        <p class="section-desc">以下均为最新版真机截图：前四张来自 HarmonyOS NEXT 版，后两张来自正在打磨的 Android 新版界面。点击任意截图可放大查看。</p>
       </div>
 
       <div class="shots-grid">
         <figure class="shot-card reveal">
-          <button class="shot-btn" type="button" data-shot="./assets/shots/deck-light.jpg" data-caption="卡包 · 今日专注票卡（浅色）">
-            <img src="./assets/shots/deck-light.jpg" alt="差点忘了卡包页面：今日专注票卡，1 项待办，已完成 3 项，达成率 75%" width="640" height="1416" loading="lazy">
+          <button class="shot-btn" type="button" data-shot="./assets/shots/harmony-deck.jpg" data-caption="HarmonyOS NEXT · 卡包：优先处理逾期任务，7 项逾期，7日趋势入口">
+            <img src="./assets/shots/harmony-deck.jpg" alt="差点忘了 HarmonyOS 版卡包首页：本机卡片提示优先处理逾期任务，已完成 9 项达成率 32%，底部为卡包 / 清单 / 全部 / 工具四槽胶囊 Dock" width="640" height="1515" loading="lazy">
           </button>
           <figcaption>
-            <strong>今日专注票卡</strong>
-            <span>浅色纯色画布 · 大字号指标 · 进度条</span>
+            <strong>卡包 · 六色装帧卡片</strong>
+            <span>优先处理逾期任务 · 7 日趋势入口</span>
           </figcaption>
         </figure>
 
         <figure class="shot-card reveal">
-          <button class="shot-btn" type="button" data-shot="./assets/shots/list-light.jpg" data-caption="票卡 · 搜索、筛选与已归档票夹">
-            <img src="./assets/shots/list-light.jpg" alt="差点忘了票卡列表页：搜索栏、全部/今日/即将截止/考试筛选、学期与截止时间下拉" width="640" height="1416" loading="lazy">
+          <button class="shot-btn" type="button" data-shot="./assets/shots/harmony-list.jpg" data-caption="HarmonyOS NEXT · 全部卡片：搜索、多选、状态筛选与只看作业 / 考试">
+            <img src="./assets/shots/harmony-list.jpg" alt="差点忘了 HarmonyOS 版全部卡片页：搜索、多选、全部 19 / 今日 10 / 即将截止 10 筛选，只看作业与考试，全部学期与截止时间下拉，考试卡与逾期作业卡" width="640" height="1515" loading="lazy">
           </button>
           <figcaption>
-            <strong>票卡筛选</strong>
-            <span>全部 / 今日 / 即将截止 / 考试 / 已逾期</span>
+            <strong>全部卡片 · 清单视图</strong>
+            <span>搜索 / 多选 / 学期与截止时间筛选</span>
           </figcaption>
         </figure>
 
         <figure class="shot-card reveal">
-          <button class="shot-btn" type="button" data-shot="./assets/shots/deck-dark.jpg" data-caption="深色墨韵 · 考试票卡与上滑完成">
-            <img src="./assets/shots/deck-dark.jpg" alt="差点忘了深色模式：考试票卡显示剩 8 小时，底部提示上滑完成" width="640" height="1416" loading="lazy">
+          <button class="shot-btn" type="button" data-shot="./assets/shots/harmony-status-menu.jpg" data-caption="HarmonyOS NEXT · 切换卡片状态：已置顶 / 已逾期 / 考试日程 / 即将截止 / 今日到期 / 全部状态">
+            <img src="./assets/shots/harmony-status-menu.jpg" alt="差点忘了 HarmonyOS 版底部全部按钮展开的切换卡片状态菜单：已置顶 0、已逾期 7、考试日程 8、即将截止 10、今日到期 10、全部状态 19" width="640" height="1515" loading="lazy">
           </button>
           <figcaption>
-            <strong>深色墨韵</strong>
-            <span>倒计时票卡 · 上滑完成</span>
+            <strong>切换卡片状态</strong>
+            <span>置顶 / 逾期 / 考试 / 临近 / 今日 / 全部</span>
           </figcaption>
         </figure>
 
         <figure class="shot-card reveal">
-          <button class="shot-btn" type="button" data-shot="./assets/shots/settings-light.jpg" data-caption="账号与票夹设置 · 学习通直连同步">
-            <img src="./assets/shots/settings-light.jpg" alt="差点忘了设置页：外观与主题、学习通直连同步、自动静默同步间隔与发现新任务通知" width="640" height="1416" loading="lazy">
+          <button class="shot-btn" type="button" data-shot="./assets/shots/harmony-quick-menu.jpg" data-caption="HarmonyOS NEXT · 快捷操作：同步学习通 / 新建卡片 / 7 日趋势 / 25m 专注">
+            <img src="./assets/shots/harmony-quick-menu.jpg" alt="差点忘了 HarmonyOS 版底部工具按钮展开的快捷操作菜单：同步学习通、新建卡片、7 日趋势、25m 专注" width="640" height="1515" loading="lazy">
           </button>
           <figcaption>
-            <strong>学习通直连同步</strong>
-            <span>官方登录页 / 扫码 / 密码 / 短信</span>
+            <strong>快捷操作</strong>
+            <span>同步学习通 / 新建卡片 / 7 日趋势 / 25m 专注</span>
           </figcaption>
         </figure>
 
         <figure class="shot-card reveal">
-          <button class="shot-btn" type="button" data-shot="./assets/shots/add-sheet-dark.jpg" data-caption="添加到票夹 · 新建作业、考试、章节或连接学习通">
-            <img src="./assets/shots/add-sheet-dark.jpg" alt="差点忘了深色模式下的添加到票夹面板：新建作业任务、新建考试票卡、新建章节学习、连接学习通账号" width="640" height="1416" loading="lazy">
+          <button class="shot-btn" type="button" data-shot="./assets/shots/android-list.jpg" data-caption="Android 新版 · 任务清单：14 条待办 2 条已归档，学习通安全验证提示与去验证">
+            <img src="./assets/shots/android-list.jpg" alt="差点忘了 Android 新版任务清单页：顶部学习通需安全验证提示，全部分类 16 / 作业 12 / 考试 4，14 条待办 2 条已归档，逾期作业卡片" width="640" height="1515" loading="lazy">
           </button>
           <figcaption>
-            <strong>添加到票夹</strong>
-            <span>作业 / 考试 / 章节 / 学习通</span>
+            <strong>Android 新版 · 任务清单</strong>
+            <span>分类计数 · 安全验证横幅 · 已归档</span>
           </figcaption>
         </figure>
 
         <figure class="shot-card reveal">
-          <button class="shot-btn" type="button" data-shot="./assets/shots/privacy-light.jpg" data-caption="首次启动 · 隐私说明与权限申请">
-            <img src="./assets/shots/privacy-light.jpg" alt="差点忘了首次启动隐私弹窗：说明本机运行、网络权限、提醒与通知、日历读写，并提供同意并继续按钮" width="640" height="1416" loading="lazy">
+          <button class="shot-btn" type="button" data-shot="./assets/shots/android-deck.jpg" data-caption="Android 新版 · 卡包：案例分析报告已逾期 11 天，待核对作业卡">
+            <img src="./assets/shots/android-deck.jpg" alt="差点忘了 Android 新版卡包页：品牌与营销管理实务案例分析报告已逾期 11 天，右侧为待核对作业卡，底部为卡包 / 清单 / 全部 / 工具 Dock" width="640" height="1515" loading="lazy">
           </button>
           <figcaption>
-            <strong>隐私先行</strong>
-            <span>同意前不联网、不注册提醒</span>
+            <strong>Android 新版 · 卡包</strong>
+            <span>逾期天数醒目提示 · 待核对状态</span>
           </figcaption>
         </figure>
       </div>
+
+      <p class="shots-note reveal">Android 的两张截图来自正在打磨的新版界面（包名 <code>com.chadianwangle.app</code>），当前发布的安装包仍为原生版 v5.0.0 的卡片堆界面，新版界面将在整理完成后发布。</p>
     </section>
 
     <!-- Design Language Section -->
     <section class="section section-container" id="design">
       <div class="section-head reveal">
         <span class="section-eyebrow">设计语言</span>
-        <h2 class="section-title">克制留白，让重要信息自己说话</h2>
-        <p class="section-desc">去掉多余的彩色流光与繁复装饰，回归建筑级纯色画布、清晰的排版层级与细腻的触控回弹。</p>
+        <h2 class="section-title">暖纸画布，装帧卡片，拇指直达</h2>
+        <p class="section-desc">新版界面把「编辑台」的质感带进手机：暖调纸面画布、收藏级彩色装帧卡片、拟物旋钮与暖石圆角控件，以及悬浮在底部的四槽液态玻璃胶囊 Dock。</p>
       </div>
 
       <div class="design-grid">
@@ -431,38 +479,41 @@
           <div class="swatch-pair" aria-hidden="true">
             <div class="swatch-chip swatch-light">
               <span>浅色画布</span>
-              <code>#F4F5F7</code>
+              <code>#F4F6FA</code>
             </div>
             <div class="swatch-chip swatch-dark">
               <span>深色画布</span>
-              <code>#0E1014</code>
+              <code>#0D0E12</code>
             </div>
           </div>
-          <h3>纯色画布</h3>
-          <p>全屏延展至系统安全区的中性纯色背景，配合高对比文字与跟随系统、浅色、深色三种外观模式，长时间浏览依然安静耐看。</p>
+          <h3>暖纸感画布</h3>
+          <p>浅色是带一点冷调的纸面，深色是沉稳的墨面，两者都配合高对比文字与跟随系统、浅色、深色三种外观模式，长时间浏览依然安静耐看。</p>
         </article>
 
         <article class="design-card reveal">
-          <div class="mini-card-preview" aria-hidden="true">
-            <div class="mini-accent"></div>
-            <div class="mini-meta">考试 · 剩 2 天</div>
-            <div class="mini-line-lg"></div>
-            <div class="mini-line-sm"></div>
+          <div class="mini-frame-preview" aria-hidden="true">
+            <span class="mini-frame-card frame-cream">考试</span>
+            <span class="mini-frame-card frame-coral">作业</span>
+            <span class="mini-frame-card frame-mint">章节</span>
+            <span class="mini-frame-card frame-sky">测验</span>
+            <span class="mini-frame-card frame-apricot">讨论</span>
+            <span class="mini-frame-card frame-lavender">通知</span>
           </div>
-          <h3>克制票卡</h3>
-          <p>纯净白与深炭表面搭配大圆角、细线描边与语义顶条，用充裕留白突出大号倒计时与高对比胶囊按钮；票卡与列表共用同一套令牌。</p>
+          <h3>六色装帧卡片</h3>
+          <p>奶油、珊瑚、薄荷、天青、杏桃、薰衣草六种装帧色对应不同任务类型，卡片带大圆角、彩色外框与柔和投影，在卡包中扇形排布，像一叠可以翻阅的收藏卡。</p>
         </article>
 
         <article class="design-card reveal">
           <div class="mini-dock-preview" aria-hidden="true">
             <div class="mini-dock-pill">
               <span class="mini-lens">卡包</span>
-              <span class="mini-tab">票卡</span>
+              <span class="mini-tab">清单</span>
+              <span class="mini-tab">全部</span>
+              <span class="mini-tab">工具</span>
             </div>
-            <span class="mini-plus">+</span>
           </div>
-          <h3>液态玻璃导航与弹簧动效</h3>
-          <p>悬浮玻璃胶囊导航配独立圆形 + 按钮，搭配轮播景深插值、上滑完成手势与统一的弹簧过渡，动效只服务于状态变化与操作反馈。</p>
+          <h3>四槽胶囊 Dock 与弹性菜单</h3>
+          <p>底部悬浮玻璃胶囊固定四槽：卡包、清单、全部、工具。点「全部」向上展开切换卡片状态，点「工具」展开快捷操作；菜单自下而上依次弹入，选中后瞬时收回并把图标与文案就地变形。</p>
         </article>
       </div>
     </section>
@@ -472,7 +523,7 @@
       <div class="section-head reveal">
         <span class="section-eyebrow">版本动态</span>
         <h2 class="section-title">两个平台，同步打磨</h2>
-        <p class="section-desc">HarmonyOS NEXT 版与 Android 原生版共用同一套设计语言与学习通只读同步逻辑。</p>
+        <p class="section-desc">HarmonyOS NEXT 版与 Android 版共用同一套设计语言与学习通只读同步逻辑。</p>
       </div>
 
       <div class="release-layout">
@@ -490,6 +541,7 @@
             <li><strong>解析层独立</strong>：作业、考试、活动与收件箱规则集中到 ChaoxingParse，状态判定更精确。</li>
             <li><strong>同步范围扩展</strong>：作业、课程考试、账号考试、章节进度、签到、讨论、测验与课程通知，以及学习通收件箱。</li>
             <li><strong>「没读到」不再当成「没有」</strong>：局部失败会保留旧任务，完整读取才清理已失效的导入任务。</li>
+            <li><strong>全新界面</strong>：暖纸感画布 + 六色装帧卡片、卡包 / 清单 / 全部 / 工具四槽胶囊 Dock、切换卡片状态与快捷操作弹性菜单、学习数据与 7 日趋势面板。</li>
             <li><strong>继续只读</strong>：不签到、不刷课、不答题、不提交、不保存密码、不绕过验证码或安全验证。</li>
           </ul>
 
@@ -565,7 +617,7 @@
               <p class="download-sub">v5.0.0 · 182 KB · APK Signature Scheme v2 / v3</p>
             </div>
           </div>
-          <p class="download-desc">支持 Android 8.0（API 26）及以上设备。安装包来自 GitHub Release，可直接下载安装；仓库内 <code>dist/</code> 也提供同一份 APK。</p>
+          <p class="download-desc">支持 Android 8.0（API 26）及以上设备。安装包来自 GitHub Release，可直接下载安装；仓库内 <code>dist/</code> 也提供同一份 APK。界面截图中的新版界面（任务清单 / 卡包 / 四槽 Dock）仍在打磨，发布后会在此更新下载。</p>
           <div class="download-actions">
             <a class="btn btn-primary" href="https://github.com/leteyu/chadian-native-v5/releases/download/v5.0.0/chadianwangle-v5.0.0-native-signed.apk" target="_blank" rel="noopener noreferrer">
               下载 APK
@@ -590,7 +642,7 @@
               <p class="download-sub">v3.4.2 · ArkTS / ArkUI 原生 · API 24+</p>
             </div>
           </div>
-          <p class="download-desc">在 GitHub 仓库获取工程源码，使用 DevEco Studio 打开工程根目录，连接 HarmonyOS NEXT 真机或模拟器即可构建运行。</p>
+          <p class="download-desc">在 GitHub 仓库获取工程源码，使用 DevEco Studio 打开工程根目录，连接 HarmonyOS NEXT 真机或模拟器即可构建运行。截图中的暖纸感画布、六色装帧卡片与四槽胶囊 Dock 均已包含在 v3.4.2 中。</p>
           <div class="download-actions">
             <a class="btn btn-primary" href="https://github.com/leteyu/cha-dian-wang-le" target="_blank" rel="noopener noreferrer">
               打开 GitHub 仓库
@@ -620,7 +672,12 @@
 
         <details class="faq-item reveal">
           <summary>学习通同步会代签、代交作业或绕过验证吗？</summary>
-          <p>不会。同步全程只读：不签到、不刷课、不答题、不提交作业，也不保存密码。遇到滑块或安全验证时，应用会打开学习通官方页面，由你本人完成验证后再继续同步。</p>
+          <p>不会。同步全程只读：不签到、不刷课、不答题、不提交作业，也不保存密码。遇到滑块或安全验证时，顶部会出现「学习通需安全验证 · 点此处理」，应用会打开学习通官方页面，由你本人完成验证后再自动恢复同步。</p>
+        </details>
+
+        <details class="faq-item reveal">
+          <summary>「智能同步」和「深度全量」有什么区别？</summary>
+          <p>智能同步只做增量巡检，拉取最近的课程任务与通知；深度全量会重新扫描全部课程与考试，适合长期未打开应用或怀疑漏读时使用。两者都是只读操作，不会改动学习通上的任何数据。</p>
         </details>
 
         <details class="faq-item reveal">
@@ -635,12 +692,7 @@
 
         <details class="faq-item reveal">
           <summary>Android 版和 HarmonyOS 版有什么区别？</summary>
-          <p>两者功能定位一致：卡包票卡、学习通只读同步、本地提醒、专注计时与 JSON 备份。HarmonyOS 版基于 ArkTS / ArkUI；Android 版 v5.0.0 为纯原生 Java 实现，并增加了 6 套虹彩卡片皮肤与卡片堆交互。</p>
-        </details>
-
-        <details class="faq-item reveal">
-          <summary>应用有广告或内购吗？</summary>
-          <p>没有。应用不含广告 SDK、统计 SDK 或任何内购，完全离线也能使用任务管理与本地提醒。</p>
+          <p>两者功能定位一致：卡包与清单、学习通只读同步、本地提醒、专注计时与 JSON 备份。HarmonyOS NEXT 版基于 ArkTS / ArkUI，已采用暖纸画布 + 六色装帧卡片 + 四槽胶囊 Dock 的新界面；当前可下载的 Android 原生版 v5.0.0 为纯原生 Java 实现，带 6 套虹彩卡片皮肤与卡片堆交互，新版界面正在打磨中。</p>
         </details>
       </div>
     </section>

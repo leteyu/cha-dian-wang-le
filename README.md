@@ -10,9 +10,10 @@
 ## 当前内容
 
 - 展示 **HarmonyOS NEXT 版 v3.4.2**（`com.chadianwang.reminder`，API 24+）与 **Android 原生版 v5.0.0**（`com.chadianwangle.v5`，Android 8.0+）两个平台
-- 可交互手机演示：卡包 / 票卡视图切换、上滑完成与撤销、搜索与类型筛选、快速新建、重置
-- 6 张 HarmonyOS NEXT 真机截图（`assets/shots/`），点击可放大预览（Lightbox）
-- 核心能力 Bento、设计语言、双平台版本动态、下载区、常见问题
+- 可交互手机演示（对齐最新版界面）：暖纸感画布、六色装帧卡片、四槽液态玻璃胶囊 Dock（卡包 / 清单 / 全部 / 工具）、「全部」弹出切换卡片状态菜单、「工具」弹出快捷操作菜单、清单搜索与多选、今日到期 / 48h 临近 / 考试 / 已逾期 / 已置顶筛选、只看作业 / 考试、上滑完成与撤销、快速新建、重置
+- 6 张最新真机截图（`assets/shots/`，640×1515）：前 4 张为 HarmonyOS NEXT 新版界面（卡包、全部卡片清单、切换卡片状态菜单、快捷操作菜单），后 2 张为 Android 新版界面（任务清单、卡包）；点击可放大预览（Lightbox）
+  - 说明：Android 两张截图来自正在打磨的新版界面（`com.chadianwangle.app`），当前发布下载仍为 Android 原生版 v5.0.0（`com.chadianwangle.v5`），页面内已注明
+- 核心能力 Bento、设计语言（暖纸画布 / 六色装帧卡片 / 四槽胶囊 Dock 与弹性菜单）、双平台版本动态、下载区、常见问题
 - 浅色 / 深色主题切换（`localStorage: cdwl-theme`）、移动端抽屉菜单、滚动 Reveal 动效
 - 协议页与隐私政策已覆盖 HarmonyOS NEXT 与 Android 两个版本，更新日期 2026-12-22
 
@@ -21,7 +22,7 @@
 ```text
 cha-dian-wang-le-website/
 ├── index.html                     # 官网首页（含可交互手机演示）
-├── styles.css                     # 纯色极简画布 + 浅/深色自适应主题样式
+├── styles.css                     # 暖纸感画布 + 六色装帧卡片 + 四槽胶囊 Dock + 浅/深色自适应主题样式
 ├── app.js                         # 主题切换、演示交互、截图画廊 Lightbox
 ├── 404.html                       # 极简风格 404 页面
 ├── agreement.html                 # 用户协议（AGC 协议链接可直接指向本页）
@@ -32,13 +33,13 @@ cha-dian-wang-le-website/
 ├── .nojekyll                      # 禁用 Jekyll 处理，确保静态文件原样托管
 ├── assets/
 │   ├── app-icon.svg               # 极简矢量应用图标与浏览器 Favicon
-│   └── shots/                     # HarmonyOS NEXT 真机截图（640 宽 JPEG）
-│       ├── deck-light.jpg         # 卡包 · 今日专注票卡（浅色）
-│       ├── list-light.jpg         # 票卡 · 搜索、筛选与已归档票夹
-│       ├── deck-dark.jpg          # 深色墨韵 · 考试票卡
-│       ├── settings-light.jpg     # 账号与票夹设置 · 学习通直连同步
-│       ├── add-sheet-dark.jpg     # 添加到票夹 · 深色
-│       └── privacy-light.jpg      # 首次启动 · 隐私说明与权限申请
+│   └── shots/                     # 最新真机截图（640×1515 JPEG）
+│       ├── harmony-deck.jpg           # HarmonyOS · 卡包：优先处理逾期任务、7 日趋势
+│       ├── harmony-list.jpg           # HarmonyOS · 全部卡片清单（考试 + 逾期作业）
+│       ├── harmony-status-menu.jpg    # HarmonyOS · 切换卡片状态菜单（已置顶/已逾期/考试日程/即将截止/今日到期/全部）
+│       ├── harmony-quick-menu.jpg     # HarmonyOS · 快捷操作菜单（同步学习通/新建卡片/7 日趋势/25m 专注）
+│       ├── android-list.jpg           # Android · 任务清单（学习通安全验证、全部分类/作业/考试）
+│       └── android-deck.jpg           # Android · 卡包（已逾期 11 天，待核对作业）
 ├── .github/
 │   └── workflows/
 │       └── pages.yml              # GitHub Actions 自动部署工作流

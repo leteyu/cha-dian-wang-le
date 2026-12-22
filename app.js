@@ -68,55 +68,136 @@
   }
 
   /* ------------------------------------------------------------------------
-     3. Interactive Phone Mockup（对齐 HarmonyOS NEXT v3.4.2 真实界面文案）
+     3. Interactive Phone Mockup（对齐 HarmonyOS NEXT v3.4.2 / Android v5 新界面）
+        卡包 · 清单 · 全部（状态菜单）· 工具（快捷操作）
      ------------------------------------------------------------------------ */
   const initialTasks = [
     {
-      id: "t-exam-brand",
-      title: "品牌与营销管理实务 · 专升本复习题",
-      category: "exam",
-      categoryLabel: "考试",
-      dueShort: "剩 49 分钟",
-      detail: "学习通考试 · 12月18日 23:55 开考 · 12月23日 23:55 截止",
-      source: "学习通",
-      accent: "accent-indigo",
-      urgent: true,
+      id: "t-exam-principle",
+      title: "原理单选练习",
+      kind: "exam",
+      kindLabel: "考试",
+      course: "学习通考试",
+      status: "未完成",
+      stateText: "考试进行中",
+      detail: "开考 12月3日 20:30 · 交卷 12月29日 08:00",
+      dueShort: "考试进行中",
+      frame: "lavender",
+      urgent: false,
+      pinned: true,
+      bucket: "exam",
       done: false,
     },
     {
-      id: "t-hw-os",
-      title: "操作系统实验报告（实验四）",
-      category: "homework",
-      categoryLabel: "作业",
-      dueShort: "剩 3 小时",
-      detail: "今日 18:00 截止 · 进程调度与内存分页",
-      source: "学习通",
-      accent: "accent-amber",
+      id: "t-hw-case",
+      title: "案例分析报告",
+      kind: "homework",
+      kindLabel: "作业",
+      course: "品牌与营销管理实务",
+      status: "未提交",
+      stateText: "已逾期 11 天",
+      detail: "截止 12月11日 09:52",
+      dueShort: "已逾期 11 天",
+      frame: "coral",
       urgent: true,
+      pinned: false,
+      bucket: "overdue",
+      done: false,
+    },
+    {
+      id: "t-hw-lab",
+      title: "新建作业 20261201113251",
+      kind: "homework",
+      kindLabel: "作业",
+      course: "品牌与营销管理实务",
+      status: "待核对",
+      stateText: "已逾期 5 天",
+      detail: "截止 12月17日 11:34",
+      dueShort: "已逾期 5 天",
+      frame: "apricot",
+      urgent: true,
+      pinned: false,
+      bucket: "overdue",
       done: false,
     },
     {
       id: "t-hw-net",
       title: "计算机网络章节测验",
-      category: "homework",
-      categoryLabel: "作业",
-      dueShort: "剩 1 天",
-      detail: "明日 23:59 截止 · 第五章 传输层协议",
-      source: "学习通",
-      accent: "accent-blue",
-      urgent: false,
+      kind: "homework",
+      kindLabel: "作业",
+      course: "计算机网络",
+      status: "未完成",
+      stateText: "今日到期",
+      detail: "今天 23:59 截止 · 第五章 传输层",
+      dueShort: "剩 3 小时",
+      frame: "sky",
+      urgent: true,
+      pinned: false,
+      bucket: "today",
       done: false,
     },
+    {
+      id: "t-done-chapter",
+      title: "操作系统 · 第三章 进程同步",
+      kind: "homework",
+      kindLabel: "作业",
+      course: "操作系统",
+      status: "已完成",
+      stateText: "已归档",
+      detail: "12月19日 23:59 已提交",
+      dueShort: "已完成",
+      frame: "mint",
+      urgent: false,
+      pinned: false,
+      bucket: "done",
+      done: true,
+    },
+    {
+      id: "t-done-quiz",
+      title: "数据库原理 · 章节测验",
+      kind: "exam",
+      kindLabel: "考试",
+      course: "数据库原理",
+      status: "已完成",
+      stateText: "已归档",
+      detail: "12月20日 20:00 已交卷",
+      dueShort: "已完成",
+      frame: "cream",
+      urgent: false,
+      pinned: false,
+      bucket: "done",
+      done: true,
+    },
+  ];
+
+  const STATUS_MENU = [
+    { key: "pinned", label: "已置顶", sub: "优先关注的重要票卡" },
+    { key: "overdue", label: "已逾期", sub: "急需立即处理的事项" },
+    { key: "exam", label: "考试日程", sub: "近期测验与考场安排" },
+    { key: "soon", label: "即将截止", sub: "48 小时内到期的任务" },
+    { key: "today", label: "今日到期", sub: "今天必须完成的清单" },
+    { key: "all", label: "全部状态", sub: "显示全部进行中票卡" },
+  ];
+
+  const TOOL_MENU = [
+    { key: "sync", label: "同步学习通", sub: "拉取最新课程任务与通知" },
+    { key: "add", label: "新建卡片", sub: "添加作业、考试或自定义提醒" },
+    { key: "stats", label: "7 日趋势", sub: "查看完成率与分类统计" },
+    { key: "focus", label: "25m 专注", sub: "开启沉浸番茄倒计时" },
   ];
 
   let tasks = cloneTasks(initialTasks);
   let activeTab = "carousel"; // "carousel" | "list"
   let currentCardIndex = 0;
-  let activeFilter = "all";
+  let activeFilter = "all"; // all | today | soon | exam | overdue | pinned
+  let activeKind = "all"; // all | exam | homework
   let searchQuery = "";
+  let openMenu = null; // null | "status" | "tools"
   let lastCompletedTaskId = null;
   let undoTimer = null;
+  let hintTimer = null;
 
+  const phoneAppTitle = document.getElementById("phoneAppTitle");
   const phoneSubTitle = document.getElementById("phoneSubTitle");
   const phoneResetBtn = document.getElementById("phoneResetBtn");
   const phoneCarouselView = document.getElementById("phoneCarouselView");
@@ -129,6 +210,8 @@
 
   const phoneSearchInput = document.getElementById("phoneSearchInput");
   const phoneFilterRow = document.getElementById("phoneFilterRow");
+  const phoneKindRow = document.getElementById("phoneKindRow");
+  const phoneListCount = document.getElementById("phoneListCount");
   const phoneTaskList = document.getElementById("phoneTaskList");
 
   const phoneUndoToast = document.getElementById("phoneUndoToast");
@@ -137,7 +220,13 @@
 
   const glassDock = document.querySelector(".glass-dock");
   const dockTabs = document.querySelectorAll(".dock-tab");
-  const dockPlusBtn = document.getElementById("dockPlusBtn");
+  const dockStatusBtn = document.getElementById("dockStatusBtn");
+  const dockToolsBtn = document.getElementById("dockToolsBtn");
+  const statusMenu = document.getElementById("statusMenu");
+  const toolsMenu = document.getElementById("toolsMenu");
+  const statusMenuList = document.getElementById("statusMenuList");
+  const toolsMenuList = document.getElementById("toolsMenuList");
+  const dockScrim = document.getElementById("dockScrim");
 
   const phoneSheetBackdrop = document.getElementById("phoneSheetBackdrop");
   const closeSheetBtn = document.getElementById("closeSheetBtn");
@@ -166,41 +255,79 @@
     });
   }
 
+  function computeCounts() {
+    const pending = getPendingTasks();
+    const counts = { all: pending.length, today: 0, soon: 0, exam: 0, overdue: 0, pinned: 0 };
+    pending.forEach(function (t) {
+      if (t.bucket === "today") counts.today += 1;
+      if (t.bucket === "today" || t.bucket === "soon") counts.soon += 1;
+      if (t.kind === "exam") counts.exam += 1;
+      if (t.bucket === "overdue") counts.overdue += 1;
+      if (t.pinned) counts.pinned += 1;
+    });
+    return counts;
+  }
+
+  function matchFilter(t, filter) {
+    if (filter === "all") return true;
+    if (filter === "today") return t.bucket === "today";
+    if (filter === "soon") return t.bucket === "today" || t.bucket === "soon";
+    if (filter === "exam") return t.kind === "exam";
+    if (filter === "overdue") return t.bucket === "overdue";
+    if (filter === "pinned") return !!t.pinned;
+    return true;
+  }
+
+  function heroHeadline(pending) {
+    if (pending.length === 0) return "今日全部清零";
+    const overdue = pending.filter(function (t) {
+      return t.bucket === "overdue";
+    }).length;
+    if (overdue > 0) return "优先处理逾期任务";
+    return "今日学习卡包";
+  }
+
   function getCarouselCards() {
     const pending = getPendingTasks();
-    const urgentCount = pending.filter(function (t) {
-      return t.urgent;
-    }).length;
+    const total = tasks.length;
+    const done = total - pending.length;
+    const rate = total > 0 ? Math.round((done / total) * 100) : 0;
 
-    const summaryCard = {
-      isSummary: true,
-      id: "summary-focus",
-      title: pending.length > 0 ? "今日专注（本地）" : "今日待办已全部清空",
-      dueShort: pending.length > 0 ? pending.length + " 项待办" : "全部完成",
-      detail:
+    const heroCard = {
+      isHero: true,
+      id: "hero-deck",
+      headline: heroHeadline(pending),
+      sub:
         pending.length > 0
-          ? "节奏平稳，按序推进 · 其中 " + urgentCount + " 项临近截止"
-          : "享受清净的一天，点击右下角 + 可随时添加新提醒",
-      accent: pending.length > 0 ? "accent-blue" : "accent-teal",
+          ? "已完成 " + done + " 项 · 达成率 " + rate + "%"
+          : "已完成 " + done + " 项 · 今日进度",
+      hint: pending.length > 0 ? "左滑浏览卡片" : "点右上角 + 新建卡片",
       pendingCount: pending.length,
     };
 
-    return [summaryCard].concat(pending);
+    return [heroCard].concat(pending);
   }
 
   function updateSubtitle() {
-    if (!phoneSubTitle) return;
-    const count = getPendingTasks().length;
-    phoneSubTitle.textContent =
-      count > 0
-        ? count + " 项待办 · 上滑卡片即可完成"
-        : "全部已完成 · 保持从容";
+    if (phoneSubTitle) {
+      phoneSubTitle.classList.remove("is-warn");
+      if (activeTab === "list") {
+        phoneSubTitle.textContent = "学习通需安全验证 · 点此处理";
+        phoneSubTitle.classList.add("is-warn");
+      } else {
+        phoneSubTitle.textContent = heroHeadline(getPendingTasks());
+      }
+    }
+    if (phoneAppTitle) {
+      phoneAppTitle.textContent = activeTab === "list" ? "全部卡片" : "差点忘了";
+    }
   }
 
   function showUndoToast(taskTitle, taskId) {
     if (!phoneUndoToast || !undoToastText) return;
     lastCompletedTaskId = taskId;
     undoToastText.textContent = "已完成「" + taskTitle + "」";
+    if (undoToastBtn) undoToastBtn.hidden = false;
     phoneUndoToast.hidden = false;
 
     if (undoTimer) clearTimeout(undoTimer);
@@ -210,6 +337,18 @@
     }, 4500);
   }
 
+  function showHintToast(text) {
+    if (!phoneUndoToast || !undoToastText) return;
+    lastCompletedTaskId = null;
+    undoToastText.textContent = text;
+    if (undoToastBtn) undoToastBtn.hidden = true;
+    phoneUndoToast.hidden = false;
+    if (hintTimer) clearTimeout(hintTimer);
+    hintTimer = setTimeout(function () {
+      phoneUndoToast.hidden = true;
+    }, 2600);
+  }
+
   function hideUndoToast() {
     if (!phoneUndoToast) return;
     phoneUndoToast.hidden = true;
@@ -217,6 +356,10 @@
     if (undoTimer) {
       clearTimeout(undoTimer);
       undoTimer = null;
+    }
+    if (hintTimer) {
+      clearTimeout(hintTimer);
+      hintTimer = null;
     }
   }
 
@@ -244,6 +387,7 @@
     renderAll();
   }
 
+  /* -------- 3.1 卡包轮播 -------- */
   function renderCarousel() {
     if (!carouselStage || !carouselDots) return;
 
@@ -254,67 +398,79 @@
     const card = cards[currentCardIndex];
 
     if (gestureHint) {
-      gestureHint.textContent = card.isSummary
-        ? "左右切换查看任务卡片 · 支持上滑完成"
-        : "向上拖动此卡片或点击按钮即可标记完成";
+      gestureHint.textContent = card.isHero
+        ? "左右切换查看卡片 · 上滑卡片即可完成"
+        : "上滑卡片标记完成 · 轻点底部「全部」切换状态";
     }
 
-    const tagClass = card.isSummary
-      ? "tag-summary"
-      : card.category === "exam"
-      ? "tag-exam"
-      : "tag-homework";
-
-    const tagLabel = card.isSummary ? "每日概览" : card.categoryLabel;
-    const metaRight = card.isSummary ? "HarmonyOS NEXT" : card.source;
-
-    const btnHtml = card.isSummary
-      ? card.pendingCount > 0
-        ? '<button class="phone-ink-btn" type="button" data-action="focus-next">查看下一项任务</button>'
-        : '<button class="phone-ink-btn" type="button" data-action="open-add">新建一条提醒</button>'
-      : '<button class="phone-ink-btn" type="button" data-action="complete-card">标记完成</button>';
-
-    carouselStage.innerHTML =
-      '<article class="pass-card is-entering" data-card-id="' +
-      escapeHtml(card.id) +
-      '">' +
-      '<div class="card-accent-bar ' +
-      escapeHtml(card.accent) +
-      '"></div>' +
-      '<div class="pass-meta">' +
-      '<span class="pass-tag ' +
-      tagClass +
-      '">' +
-      escapeHtml(tagLabel) +
-      "</span>" +
-      "<span>" +
-      escapeHtml(metaRight) +
-      "</span>" +
-      "</div>" +
-      '<div class="pass-body">' +
-      '<div class="pass-countdown' +
-      (card.urgent ? " is-urgent" : "") +
-      '">' +
-      escapeHtml(card.dueShort) +
-      "</div>" +
-      '<h3 class="pass-title">' +
-      escapeHtml(card.title) +
-      "</h3>" +
-      '<p class="pass-detail">' +
-      escapeHtml(card.detail) +
-      "</p>" +
-      "</div>" +
-      btnHtml +
-      '<div class="pass-complete-overlay" aria-hidden="true">' +
-      '<svg viewBox="0 0 24 24" width="36" height="36" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"></path></svg>' +
-      "<span>已完成</span>" +
-      "</div>" +
-      "</article>";
+    if (card.isHero) {
+      const allDone = card.pendingCount === 0;
+      carouselStage.innerHTML =
+        '<article class="pass-card is-hero is-entering" data-card-id="' +
+        escapeHtml(card.id) +
+        '">' +
+        '<div class="pass-meta">' +
+        '<span class="pass-tag tag-local">本机</span>' +
+        '<span class="pass-spark" aria-hidden="true">✦</span>' +
+        "</div>" +
+        '<div class="pass-body">' +
+        '<h3 class="pass-title pass-hero-title">' +
+        escapeHtml(card.headline) +
+        "</h3>" +
+        '<p class="pass-detail pass-hero-sub">' +
+        escapeHtml(card.sub) +
+        "</p>" +
+        "</div>" +
+        '<p class="pass-hero-hint">' +
+        escapeHtml(card.hint) +
+        "</p>" +
+        (allDone
+          ? '<button class="phone-ink-btn" type="button" data-action="open-add">新建卡片</button>'
+          : '<button class="phone-ink-btn" type="button" data-action="open-list">查看全部票卡</button>') +
+        "</article>";
+    } else {
+      carouselStage.innerHTML =
+        '<article class="pass-card is-frame frame-' +
+        escapeHtml(card.frame) +
+        (card.urgent ? " is-urgent" : "") +
+        ' is-entering" data-card-id="' +
+        escapeHtml(card.id) +
+        '">' +
+        '<div class="pass-meta">' +
+        '<span class="pass-tag tag-' +
+        escapeHtml(card.kind) +
+        '">' +
+        escapeHtml(card.kindLabel + " · " + card.status) +
+        "</span>" +
+        '<span class="pass-spark" aria-hidden="true">✦</span>' +
+        "</div>" +
+        '<div class="pass-body">' +
+        '<p class="pass-course">' +
+        escapeHtml(card.course) +
+        "</p>" +
+        '<h3 class="pass-title">' +
+        escapeHtml(card.title) +
+        "</h3>" +
+        '<p class="pass-detail">' +
+        escapeHtml(card.detail) +
+        "</p>" +
+        "</div>" +
+        '<div class="pass-foot">' +
+        '<span class="pass-countdown">' +
+        escapeHtml(card.dueShort) +
+        "</span>" +
+        '<button class="phone-ink-btn" type="button" data-action="complete-card">标记完成</button>' +
+        "</div>" +
+        '<div class="pass-complete-overlay" aria-hidden="true">' +
+        '<svg viewBox="0 0 24 24" width="36" height="36" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"></path></svg>' +
+        "<span>已完成</span>" +
+        "</div>" +
+        "</article>";
+    }
 
     const cardEl = carouselStage.querySelector(".pass-card");
     bindCardInteractions(cardEl, card, cards.length);
 
-    // Render pagination dots
     carouselDots.innerHTML = cards
       .map(function (c, idx) {
         return (
@@ -361,12 +517,11 @@
       actionBtn.addEventListener("click", function (e) {
         e.stopPropagation();
         const act = actionBtn.getAttribute("data-action");
-        if (act === "focus-next" && totalCards > 1) {
-          currentCardIndex = 1;
-          renderCarousel();
-        } else if (act === "open-add") {
+        if (act === "open-add") {
           openQuickAddSheet();
-        } else if (act === "complete-card" && !card.isSummary) {
+        } else if (act === "open-list") {
+          switchTab("list");
+        } else if (act === "complete-card" && !card.isHero) {
           triggerCardCompleteAnimation(cardEl, card.id);
         }
       });
@@ -399,7 +554,7 @@
       dx = e.clientX - startX;
       dy = e.clientY - startY;
 
-      if (!card.isSummary && dy < -10 && Math.abs(dy) > Math.abs(dx)) {
+      if (!card.isHero && dy < -10 && Math.abs(dy) > Math.abs(dx)) {
         const clampedY = Math.max(-120, dy);
         cardEl.style.transform = "translateY(" + clampedY + "px) scale(" + (1 + clampedY / 1600) + ")";
         if (clampedY < -58) {
@@ -409,7 +564,7 @@
         }
       } else if (Math.abs(dx) > Math.abs(dy)) {
         const clampedX = Math.max(-90, Math.min(90, dx));
-        cardEl.style.transform = "translateX(" + clampedX + "px) rotate(" + (clampedX / 45) + "deg)";
+        cardEl.style.transform = "translateX(" + clampedX + "px) rotate(" + clampedX / 45 + "deg)";
       }
     });
 
@@ -418,7 +573,7 @@
       dragging = false;
       cardEl.classList.remove("is-dragging");
 
-      if (!card.isSummary && dy < -64 && Math.abs(dy) > Math.abs(dx)) {
+      if (!card.isHero && dy < -64 && Math.abs(dy) > Math.abs(dx)) {
         cardEl.style.transform = "";
         triggerCardCompleteAnimation(cardEl, card.id);
         return;
@@ -441,21 +596,35 @@
     cardEl.addEventListener("pointercancel", finishDrag);
   }
 
+  /* -------- 3.2 清单（全部卡片） -------- */
   function renderList() {
     if (!phoneTaskList) return;
     const q = searchQuery.trim().toLowerCase();
 
     const filtered = tasks.filter(function (t) {
-      const matchCat = activeFilter === "all" || t.category === activeFilter;
+      const matchFilterKey = matchFilter(t, activeFilter);
+      const matchKind = activeKind === "all" || t.kind === activeKind;
       const matchQuery =
         !q ||
         t.title.toLowerCase().indexOf(q) !== -1 ||
-        t.detail.toLowerCase().indexOf(q) !== -1;
-      return matchCat && matchQuery;
+        t.course.toLowerCase().indexOf(q) !== -1 ||
+        t.kindLabel.toLowerCase().indexOf(q) !== -1;
+      return matchFilterKey && matchKind && matchQuery;
     });
 
+    const activeList = filtered.filter(function (t) {
+      return !t.done;
+    });
+    const doneList = filtered.filter(function (t) {
+      return t.done;
+    });
+
+    if (phoneListCount) {
+      phoneListCount.textContent = activeList.length + " 条待办 · " + doneList.length + " 条已归档";
+    }
+
     if (filtered.length === 0) {
-      phoneTaskList.innerHTML = '<div class="empty-state">没有匹配的演示任务</div>';
+      phoneTaskList.innerHTML = '<div class="empty-state">没有符合条件的票卡</div>';
       return;
     }
 
@@ -465,6 +634,37 @@
           '<div class="task-row' +
           (t.done ? " is-done" : "") +
           '">' +
+          '<span class="task-avatar avatar-' +
+          escapeHtml(t.kind) +
+          '" aria-hidden="true">' +
+          (t.kind === "exam" ? "考" : "作") +
+          "</span>" +
+          '<div class="task-row-info">' +
+          '<div class="task-row-tags">' +
+          '<span class="mini-tag tag-' +
+          escapeHtml(t.kind) +
+          '">' +
+          escapeHtml(t.kindLabel) +
+          "</span>" +
+          '<span class="mini-tag">' +
+          escapeHtml(t.status) +
+          "</span>" +
+          '<span class="mini-tag mini-tag-state">' +
+          escapeHtml(t.stateText) +
+          "</span>" +
+          "</div>" +
+          '<div class="task-row-title">' +
+          escapeHtml(t.title) +
+          "</div>" +
+          '<div class="task-row-meta">' +
+          escapeHtml(t.course) +
+          "</div>" +
+          '<div class="task-row-due' +
+          (t.urgent ? " is-urgent" : "") +
+          '">' +
+          escapeHtml(t.done ? "已完成" : t.detail) +
+          "</div>" +
+          "</div>" +
           '<button class="task-check' +
           (t.done ? " is-checked" : "") +
           '" type="button" data-check-id="' +
@@ -473,22 +673,9 @@
           escapeHtml(t.title) +
           '">' +
           (t.done
-            ? '<svg viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"></path></svg>'
+            ? '<svg viewBox="0 0 24 24" width="12" height="12" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"></path></svg>'
             : "") +
           "</button>" +
-          '<div class="task-row-info">' +
-          '<div class="task-row-title">' +
-          escapeHtml(t.title) +
-          "</div>" +
-          '<div class="task-row-meta">' +
-          escapeHtml(t.categoryLabel) +
-          " · " +
-          escapeHtml(t.source) +
-          "</div>" +
-          "</div>" +
-          '<div class="task-row-due">' +
-          escapeHtml(t.done ? "已完成" : t.dueShort) +
-          "</div>" +
           "</div>"
         );
       })
@@ -501,22 +688,160 @@
     });
   }
 
+  /* -------- 3.3 底部四槽胶囊 Dock 与弹出菜单 -------- */
+  function renderMenus() {
+    const counts = computeCounts();
+    const statusMenuTotal = document.getElementById("statusMenuTotal");
+    if (statusMenuTotal) statusMenuTotal.textContent = "共 " + counts.all + " 项";
+
+    if (statusMenuList) {
+      statusMenuList.innerHTML = STATUS_MENU.map(function (item) {
+        return (
+          '<button class="dock-menu-item' +
+          (item.key === activeFilter ? " is-active" : "") +
+          '" type="button" data-status-key="' +
+          item.key +
+          '">' +
+          '<span class="dmi-copy">' +
+          '<span class="dmi-title">' +
+          escapeHtml(item.label) +
+          "</span>" +
+          '<span class="dmi-sub">' +
+          escapeHtml(item.sub) +
+          "</span>" +
+          "</span>" +
+          '<span class="dmi-count">' +
+          (counts[item.key] || 0) +
+          "</span>" +
+          "</button>"
+        );
+      }).join("");
+    }
+
+    if (toolsMenuList) {
+      toolsMenuList.innerHTML = TOOL_MENU.map(function (item) {
+        return (
+          '<button class="dock-menu-item" type="button" data-tool-key="' +
+          item.key +
+          '">' +
+          '<span class="dmi-copy">' +
+          '<span class="dmi-title">' +
+          escapeHtml(item.label) +
+          "</span>" +
+          '<span class="dmi-sub">' +
+          escapeHtml(item.sub) +
+          "</span>" +
+          "</span>" +
+          "</button>"
+        );
+      }).join("");
+    }
+
+    if (statusMenuList) {
+      statusMenuList.querySelectorAll("[data-status-key]").forEach(function (btn) {
+        btn.addEventListener("click", function () {
+          const key = btn.getAttribute("data-status-key");
+          activeFilter = key;
+          activeKind = "all";
+          syncFilterChips();
+          closeMenus();
+          switchTab("list");
+          renderList();
+          renderMenus();
+        });
+      });
+    }
+
+    if (toolsMenuList) {
+      toolsMenuList.querySelectorAll("[data-tool-key]").forEach(function (btn) {
+        btn.addEventListener("click", function () {
+          const key = btn.getAttribute("data-tool-key");
+          closeMenus();
+          if (key === "add") {
+            openQuickAddSheet();
+          } else if (key === "sync") {
+            showHintToast("同步学习通 · 演示环境不联网");
+          } else if (key === "stats") {
+            showHintToast("7 日趋势 · 完整版在应用内打开");
+          } else if (key === "focus") {
+            showHintToast("25m 专注 · 完整版在应用内打开");
+          }
+        });
+      });
+    }
+  }
+
+  function openMenuByName(name) {
+    openMenu = name;
+    if (statusMenu) statusMenu.hidden = name !== "status";
+    if (toolsMenu) toolsMenu.hidden = name !== "tools";
+    if (dockScrim) dockScrim.hidden = !name;
+    if (dockStatusBtn) {
+      dockStatusBtn.classList.toggle("is-menu-open", name === "status");
+      dockStatusBtn.setAttribute("aria-expanded", String(name === "status"));
+    }
+    if (dockToolsBtn) {
+      dockToolsBtn.classList.toggle("is-menu-open", name === "tools");
+      dockToolsBtn.setAttribute("aria-expanded", String(name === "tools"));
+    }
+    if (glassDock) {
+      glassDock.classList.toggle("is-status", name === "status");
+      glassDock.classList.toggle("is-tools", name === "tools");
+      glassDock.classList.toggle("is-list", !name && activeTab === "list");
+    }
+  }
+
+  function closeMenus() {
+    if (!openMenu) return;
+    openMenuByName(null);
+  }
+
+  function toggleMenu(name) {
+    if (openMenu === name) {
+      closeMenus();
+    } else {
+      openMenuByName(name);
+    }
+  }
+
+  function syncDock() {
+    dockTabs.forEach(function (btn) {
+      const tab = btn.getAttribute("data-tab");
+      const isActive = tab === activeTab;
+      btn.classList.toggle("is-active", isActive);
+      btn.setAttribute("aria-selected", String(isActive));
+    });
+    if (glassDock) {
+      glassDock.classList.toggle("is-list", activeTab === "list");
+    }
+  }
+
+  function syncFilterChips() {
+    if (phoneFilterRow) {
+      phoneFilterRow.querySelectorAll(".filter-chip").forEach(function (chip) {
+        chip.classList.toggle("is-active", chip.getAttribute("data-filter") === activeFilter);
+      });
+    }
+    if (phoneKindRow) {
+      phoneKindRow.querySelectorAll(".kind-chip").forEach(function (chip) {
+        chip.classList.toggle("is-active", chip.getAttribute("data-kind") === activeKind);
+      });
+    }
+  }
+
   function switchTab(tab) {
     activeTab = tab;
     if (phoneCarouselView) phoneCarouselView.hidden = tab !== "carousel";
     if (phoneListView) phoneListView.hidden = tab !== "list";
-    if (glassDock) {
-      glassDock.classList.toggle("is-list", tab === "list");
-    }
-    dockTabs.forEach(function (btn) {
-      const isActive = btn.getAttribute("data-tab") === tab;
-      btn.classList.toggle("is-active", isActive);
-      btn.setAttribute("aria-selected", String(isActive));
-    });
+    closeMenus();
+    syncDock();
+    updateSubtitle();
   }
 
+  /* -------- 3.4 新建卡片面板 -------- */
   function openQuickAddSheet() {
     if (!phoneSheetBackdrop) return;
+    closeMenus();
     phoneSheetBackdrop.hidden = false;
     if (quickAddTitle) {
       setTimeout(function () {
@@ -534,6 +859,7 @@
     updateSubtitle();
     renderCarousel();
     renderList();
+    renderMenus();
   }
 
   // Event Bindings
@@ -574,27 +900,41 @@
       tasks = cloneTasks(initialTasks);
       currentCardIndex = 0;
       activeFilter = "all";
+      activeKind = "all";
       searchQuery = "";
       if (phoneSearchInput) phoneSearchInput.value = "";
-      if (phoneFilterRow) {
-        phoneFilterRow.querySelectorAll(".filter-chip").forEach(function (chip) {
-          chip.classList.toggle("is-active", chip.getAttribute("data-filter") === "all");
-        });
-      }
+      syncFilterChips();
       hideUndoToast();
+      closeMenus();
+      switchTab("carousel");
       renderAll();
     });
   }
 
   dockTabs.forEach(function (btn) {
-    btn.addEventListener("click", function () {
-      switchTab(btn.getAttribute("data-tab"));
+    btn.addEventListener("click", function (e) {
+      const tab = btn.getAttribute("data-tab");
+      if (tab === "status") {
+        e.stopPropagation();
+        toggleMenu("status");
+      } else if (tab === "tools") {
+        e.stopPropagation();
+        toggleMenu("tools");
+      } else {
+        switchTab(tab);
+      }
     });
   });
 
-  if (dockPlusBtn) {
-    dockPlusBtn.addEventListener("click", openQuickAddSheet);
+  if (dockScrim) {
+    dockScrim.addEventListener("click", closeMenus);
   }
+
+  document.addEventListener("click", function (e) {
+    if (!openMenu) return;
+    if (e.target.closest(".dock-menu") || e.target.closest(".dock-tab")) return;
+    closeMenus();
+  });
 
   if (closeSheetBtn) {
     closeSheetBtn.addEventListener("click", closeQuickAddSheet);
@@ -619,13 +959,17 @@
       tasks.unshift({
         id: "t-custom-" + Date.now(),
         title: title,
-        category: cat,
-        categoryLabel: cat === "exam" ? "考试" : "作业",
+        kind: cat,
+        kindLabel: cat === "exam" ? "考试" : "作业",
+        course: "本机新建",
+        status: "未完成",
+        stateText: due.indexOf("小时") !== -1 ? "今日到期" : "待推进",
+        detail: "手动添加的演示卡片 · 支持上滑完成与撤销",
         dueShort: due,
-        detail: "手动添加的演示提醒 · 支持上滑完成与撤销",
-        source: "本地新建",
-        accent: cat === "exam" ? "accent-indigo" : "accent-blue",
+        frame: cat === "exam" ? "lavender" : "mint",
         urgent: due.indexOf("小时") !== -1,
+        pinned: false,
+        bucket: due.indexOf("小时") !== -1 ? "today" : "soon",
         done: false,
       });
 
@@ -648,14 +992,24 @@
     phoneFilterRow.querySelectorAll(".filter-chip").forEach(function (chip) {
       chip.addEventListener("click", function () {
         activeFilter = chip.getAttribute("data-filter");
-        phoneFilterRow.querySelectorAll(".filter-chip").forEach(function (c) {
-          c.classList.toggle("is-active", c === chip);
-        });
+        syncFilterChips();
+        renderList();
+        renderMenus();
+      });
+    });
+  }
+
+  if (phoneKindRow) {
+    phoneKindRow.querySelectorAll(".kind-chip").forEach(function (chip) {
+      chip.addEventListener("click", function () {
+        activeKind = chip.getAttribute("data-kind");
+        syncFilterChips();
         renderList();
       });
     });
   }
 
+  syncFilterChips();
   renderAll();
 
   /* ------------------------------------------------------------------------
@@ -704,8 +1058,12 @@
   }
 
   document.addEventListener("keydown", function (e) {
-    if (e.key === "Escape" && lightbox && !lightbox.hidden) {
-      closeLightbox();
+    if (e.key === "Escape") {
+      if (lightbox && !lightbox.hidden) {
+        closeLightbox();
+      } else if (openMenu) {
+        closeMenus();
+      }
     }
   });
 
