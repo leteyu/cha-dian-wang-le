@@ -2529,18 +2529,77 @@ body {
   box-shadow: var(--shadow-card-hover), inset 0 1px 0 rgba(255, 255, 255, 0.12);
 }
 
-/* Crisp Uniform Gallery Framing */
+/* Crisp 3-Column Titanium-Bezel Gallery Framing */
+.shots-grid {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  max-width: 860px;
+  margin-inline: auto;
+  gap: 28px;
+}
+
+.shot-card {
+  background: transparent;
+  box-shadow: none;
+  gap: 14px;
+  align-items: center;
+  text-align: center;
+}
+
+.shot-btn {
+  width: 100%;
+  padding: 7px;
+  border-radius: 32px;
+  border: 1px solid rgba(255, 255, 255, 0.85);
+  background: linear-gradient(155deg, rgba(255, 255, 255, 0.92) 0%, rgba(226, 232, 240, 0.72) 100%);
+  box-shadow:
+    0 24px 52px -22px rgba(15, 23, 42, 0.24),
+    0 6px 18px -8px rgba(15, 23, 42, 0.1),
+    inset 0 1px 0 rgba(255, 255, 255, 0.95);
+  transition: transform 0.32s var(--spring), box-shadow 0.32s ease, border-color 0.28s ease;
+}
+
+[data-theme="dark"] .shot-btn {
+  border-color: rgba(255, 255, 255, 0.14);
+  background: linear-gradient(155deg, rgba(36, 42, 56, 0.92) 0%, rgba(18, 22, 31, 0.9) 100%);
+  box-shadow:
+    0 28px 60px -22px rgba(0, 0, 0, 0.65),
+    inset 0 1px 0 rgba(255, 255, 255, 0.12);
+}
+
+.shot-btn:hover {
+  transform: translateY(-6px) scale(1.012);
+  box-shadow:
+    0 32px 64px -20px rgba(15, 23, 42, 0.3),
+    0 8px 22px -8px rgba(37, 99, 235, 0.14),
+    inset 0 1px 0 rgba(255, 255, 255, 1);
+}
+
 .shot-btn img {
+  border-radius: 25px;
   aspect-ratio: 640 / 1515;
   object-fit: cover;
   object-position: top center;
 }
 
-.shot-card {
-  background: var(--bg-surface);
-  backdrop-filter: blur(16px);
-  -webkit-backdrop-filter: blur(16px);
-  box-shadow: var(--shadow-card), inset 0 1px 0 rgba(255, 255, 255, 0.8);
+.shot-card figcaption {
+  padding-inline: 4px;
+}
+
+@media (max-width: 720px) {
+  .shots-grid {
+    display: flex;
+    overflow-x: auto;
+    scroll-snap-type: x mandatory;
+    gap: 16px;
+    padding: 4px 6px 14px;
+    max-width: none;
+    -webkit-overflow-scrolling: touch;
+  }
+  .shot-card {
+    flex: 0 0 72%;
+    max-width: 260px;
+    scroll-snap-align: center;
+  }
 }
 
 /* ==========================================================================

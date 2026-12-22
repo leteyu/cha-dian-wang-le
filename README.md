@@ -14,7 +14,7 @@
 - 展示统一仓库 [`leteyu/cha-dian-wang-le-app`](https://github.com/leteyu/cha-dian-wang-le-app) 下的 **HarmonyOS NEXT v3.4.2**（`com.chadianwang.reminder`，API 24+）与 **Android v5.0.1**（`com.chadianwangle.app`，Android 8.0+）双端旗舰版本
 - **Apple Studio 冷画布 + 液态玻璃旗舰视觉**：冷调画布、柔和环境光场、六色流光液态玻璃卡片、微镜面高光与高对比排版
 - **可交互手机演示**：支持 3D 流光卡包滑动、**轻点卡片 90° 展开详情（含四格快捷中心与五档进度条）**、上滑完成与撤销、四槽液态玻璃胶囊 Dock（卡包 / 清单 / 全部 / 工具）、状态菜单、快捷新建与重置
-- **6 张最新真机实拍截图**（`assets/shots/`）：含最新 HarmonyOS NEXT v3.4.2 流光卡包与 90° 卡片详情实拍，点击支持高清 Lightbox 放大预览
+- **精选 3 张最新真机实拍截图**（`assets/shots/`）：3D 流光卡包、90° 丝滑卡片详情与全部卡片清单，钛金属玻璃画框三列排布，点击支持高清 Lightbox 放大预览
 - 浅色 / 深色主题无缝切换（`localStorage: cdwl-theme`）、响应式导航与滚动 Reveal 动效
 
 ## 下载与获取（统一托管于 `cha-dian-wang-le-app`）
