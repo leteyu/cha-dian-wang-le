@@ -1,5 +1,5 @@
 /* ==========================================================================
-   差点忘了 · v3.0.4 Official Website Interactive Script
+   差点忘了 · 官网交互脚本（HarmonyOS NEXT v3.4.2 / Android v5.0.0）
    100% Vanilla JS · Zero Dependencies
    ========================================================================== */
 
@@ -68,29 +68,29 @@
   }
 
   /* ------------------------------------------------------------------------
-     3. Interactive v3.0.4 Phone Mockup
+     3. Interactive Phone Mockup（对齐 HarmonyOS NEXT v3.4.2 真实界面文案）
      ------------------------------------------------------------------------ */
   const initialTasks = [
     {
-      id: "t-exam-math",
-      title: "高等数学期末考试",
+      id: "t-exam-brand",
+      title: "《品牌与营销管理实务》2026级专升本复习题",
       category: "exam",
       categoryLabel: "考试",
-      dueShort: "剩 2 天",
-      detail: "12月20日 09:00 · 教学楼 A302 · 已同步至系统日历",
-      source: "超星学习通",
+      dueShort: "剩 49 分钟",
+      detail: "学习通考试 · 开考 2026-12-18 23:55 · 状态：未开始",
+      source: "学习通 · 考试",
       accent: "accent-indigo",
-      urgent: false,
+      urgent: true,
       done: false,
     },
     {
       id: "t-hw-os",
-      title: "操作系统实验报告",
+      title: "操作系统实验报告（实验四）",
       category: "homework",
       categoryLabel: "作业",
       dueShort: "剩 3 小时",
-      detail: "今日 18:00 截止 · 实验四：进程调度与内存分页",
-      source: "超星学习通",
+      detail: "今日 18:00 截止 · 进程调度与内存分页",
+      source: "学习通 · 作业",
       accent: "accent-amber",
       urgent: true,
       done: false,
@@ -102,7 +102,7 @@
       categoryLabel: "作业",
       dueShort: "剩 1 天",
       detail: "明日 23:59 截止 · 第五章 传输层协议",
-      source: "超星学习通",
+      source: "学习通 · 作业",
       accent: "accent-blue",
       urgent: false,
       done: false,
@@ -175,11 +175,11 @@
     const summaryCard = {
       isSummary: true,
       id: "summary-focus",
-      title: pending.length > 0 ? "今日聚焦" : "今日待办已全部清空",
+      title: pending.length > 0 ? "今日专注（本地）" : "今日待办已全部清空",
       dueShort: pending.length > 0 ? pending.length + " 项待办" : "全部完成",
       detail:
         pending.length > 0
-          ? "其中 " + urgentCount + " 项临近截止 · 超星学习通已同步"
+          ? "节奏平稳，按序推进 · 其中 " + urgentCount + " 项临近截止"
           : "享受清净的一天，点击右下角 + 可随时添加新提醒",
       accent: pending.length > 0 ? "accent-blue" : "accent-teal",
       pendingCount: pending.length,
@@ -657,6 +657,57 @@
   }
 
   renderAll();
+
+  /* ------------------------------------------------------------------------
+     3.5 Screenshot Lightbox
+     ------------------------------------------------------------------------ */
+  const lightbox = document.getElementById("lightbox");
+  const lightboxImg = document.getElementById("lightboxImg");
+  const lightboxCaption = document.getElementById("lightboxCaption");
+  const lightboxClose = document.getElementById("lightboxClose");
+
+  function openLightbox(src, caption, alt) {
+    if (!lightbox || !lightboxImg) return;
+    lightboxImg.src = src;
+    lightboxImg.alt = alt || caption || "应用截图";
+    if (lightboxCaption) lightboxCaption.textContent = caption || "";
+    lightbox.hidden = false;
+    document.body.classList.add("lightbox-open");
+    if (lightboxClose) lightboxClose.focus();
+  }
+
+  function closeLightbox() {
+    if (!lightbox) return;
+    lightbox.hidden = true;
+    document.body.classList.remove("lightbox-open");
+  }
+
+  document.querySelectorAll(".shot-btn").forEach(function (btn) {
+    btn.addEventListener("click", function () {
+      var img = btn.querySelector("img");
+      openLightbox(
+        btn.getAttribute("data-shot"),
+        btn.getAttribute("data-caption"),
+        img ? img.getAttribute("alt") : ""
+      );
+    });
+  });
+
+  if (lightboxClose) {
+    lightboxClose.addEventListener("click", closeLightbox);
+  }
+
+  if (lightbox) {
+    lightbox.addEventListener("click", function (e) {
+      if (e.target === lightbox) closeLightbox();
+    });
+  }
+
+  document.addEventListener("keydown", function (e) {
+    if (e.key === "Escape" && lightbox && !lightbox.hidden) {
+      closeLightbox();
+    }
+  });
 
   /* ------------------------------------------------------------------------
      4. Scroll Reveal Animation

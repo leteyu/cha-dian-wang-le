@@ -1,69 +1,65 @@
-# 「差点忘了」官方网站（HarmonyOS NEXT · v3.0.4）
+# 「差点忘了」官方网站
 
-纯静态、零构建、零外部 CDN 依赖的「差点忘了」官方展示站。可直接上传至 GitHub 并通过 **GitHub Pages** 立即访问，同时兼容根域名（`https://你的用户名.github.io/`）与项目子路径（`https://你的用户名.github.io/仓库名/`）。
+纯静态、零构建、零外部 CDN 依赖的「差点忘了」官方展示站。线上地址：
+
+**https://leteyu.github.io/cha-dian-wang-le/**
+
+- 用户协议：https://leteyu.github.io/cha-dian-wang-le/agreement.html
+- 隐私政策：https://leteyu.github.io/cha-dian-wang-le/privacy.html
+
+## 当前内容
+
+- 展示 **HarmonyOS NEXT 版 v3.4.2**（`com.chadianwang.reminder`，API 24+）与 **Android 原生版 v5.0.0**（`com.chadianwangle.v5`，Android 8.0+）两个平台
+- 可交互手机演示：卡包 / 票卡视图切换、上滑完成与撤销、搜索与类型筛选、快速新建、重置
+- 6 张 HarmonyOS NEXT 真机截图（`assets/shots/`），点击可放大预览（Lightbox）
+- 核心能力 Bento、设计语言、双平台版本动态、下载区、常见问题
+- 浅色 / 深色主题切换（`localStorage: cdwl-theme`）、移动端抽屉菜单、滚动 Reveal 动效
+- 协议页与隐私政策已覆盖 HarmonyOS NEXT 与 Android 两个版本，更新日期 2026-12-22
 
 ## 目录结构
 
 ```text
 cha-dian-wang-le-website/
-├── index.html                     # 官网首页（含可交互 v3.0.4 手机演示）
+├── index.html                     # 官网首页（含可交互手机演示）
 ├── styles.css                     # 纯色极简画布 + 浅/深色自适应主题样式
-├── app.js                         # 主题切换、可交互卡包/列表、上滑完成与撤销逻辑
+├── app.js                         # 主题切换、演示交互、截图画廊 Lightbox
 ├── 404.html                       # 极简风格 404 页面
 ├── agreement.html                 # 用户协议（AGC 协议链接可直接指向本页）
 ├── privacy.html                   # 隐私政策
 ├── legal.css                      # 协议与隐私文档样式（与官网同一套主题）
+├── robots.txt                     # 搜索引擎抓取规则
+├── sitemap.xml                    # 站点地图
 ├── .nojekyll                      # 禁用 Jekyll 处理，确保静态文件原样托管
 ├── assets/
-│   └── app-icon.svg               # 极简矢量应用图标与浏览器 Favicon
+│   ├── app-icon.svg               # 极简矢量应用图标与浏览器 Favicon
+│   └── shots/                     # HarmonyOS NEXT 真机截图（640 宽 JPEG）
+│       ├── deck-light.jpg         # 卡包 · 今日专注票卡（浅色）
+│       ├── list-light.jpg         # 票卡 · 搜索、筛选与已归档票夹
+│       ├── deck-dark.jpg          # 深色墨韵 · 考试票卡
+│       ├── settings-light.jpg     # 账号与票夹设置 · 学习通直连同步
+│       ├── add-sheet-dark.jpg     # 添加到票夹 · 深色
+│       └── privacy-light.jpg      # 首次启动 · 隐私说明与权限申请
 ├── .github/
 │   └── workflows/
 │       └── pages.yml              # GitHub Actions 自动部署工作流
 └── README.md                      # 本文档
 ```
 
----
+## 部署方式
 
-## 一键部署到 GitHub Pages（任选其一）
+本仓库已启用 GitHub Pages 的 **GitHub Actions** 部署：推送到 `main` 分支后，`.github/workflows/pages.yml` 自动发布仓库根目录。
 
-### 方式一：分支直接发布（最简单，网页拖拽上传也能用）
-
-1. 在 GitHub 新建一个公开仓库（例如 `cha-dian-wang-le-website`）。
-2. 将本文件夹内的**所有文件**（注意包含 `.nojekyll` 与 `.github/`）上传到仓库的 `main` 分支根目录：
-   - **网页端**：在新建仓库页面点击 **uploading an existing file**，直接把文件夹内所有文件拖进去并提交。
-   - **命令行**：
-     ```bash
-     cd cha-dian-wang-le-website
-     git init
-     git branch -M main
-     git add .
-     git commit -m "feat: publish Cha Dian Wang Le official website"
-     git remote add origin https://github.com/<你的用户名>/<你的仓库名>.git
-     git push -u origin main
-     ```
-3. 打开仓库的 **Settings → Pages**：
-   - **Source** 选择 `Deploy from a branch`
-   - **Branch** 选择 `main`，目录选择 `/ (root)`，点击 **Save**。
-4. 等待约 30–60 秒，页面顶部会出现你的专属访问地址：
-   - `https://<你的用户名>.github.io/<你的仓库名>/`
-
-### 方式二：GitHub Actions 自动部署（已内置工作流）
-
-1. 将本目录推送到仓库的 `main` 分支。
-2. 打开仓库 **Settings → Pages**，将 **Source** 切换为 **`GitHub Actions`**。
-3. 之后每次推送到 `main` 分支，内置的 `.github/workflows/pages.yml` 都会自动部署最新页面。
-
----
-
-## 自定义仓库与下载链接
-
-打开 `index.html`，搜索 `https://github.com/your-username/cha-dian-wang-le` 并替换为你的真实 GitHub 仓库或 Releases 地址即可。
-
-## 本地预览
-
-无需安装 Node.js 或任何依赖，直接双击 `index.html` 即可查看，或运行任意静态服务器：
+本地预览：
 
 ```bash
 python3 -m http.server 8080
 # 浏览器打开 http://localhost:8080
 ```
+
+## 维护说明
+
+- 应用版本升级时，需同步更新：`index.html`（hero 徽标、版本动态、下载区、footer）、`agreement.html` / `privacy.html`（版本号、适用版本、更新日期）以及本 README。
+- 下载链接指向 GitHub Release 资产：
+  - Android：https://github.com/leteyu/chadian-native-v5/releases/download/v5.0.0/chadianwangle-v5.0.0-native-signed.apk
+  - HarmonyOS：https://github.com/leteyu/cha-dian-wang-le
+- 站点全部使用相对路径，可直接部署在任意子路径下。

@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://leteyu.github.io/cha-dian-wang-le/sitemap.xml

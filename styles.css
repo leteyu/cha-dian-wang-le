@@ -1773,3 +1773,289 @@ code {
     border-radius: 32px;
   }
 }
+
+/* ==========================================================================
+   Real Screenshots Gallery
+   ========================================================================== */
+.shots-grid {
+  display: grid;
+  grid-template-columns: repeat(6, minmax(0, 1fr));
+  gap: 16px;
+}
+
+.shot-card {
+  margin: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.shot-btn {
+  display: block;
+  padding: 0;
+  border: 1px solid var(--border-hairline);
+  border-radius: 22px;
+  overflow: hidden;
+  background: var(--bg-surface);
+  box-shadow: var(--shadow-card);
+  cursor: zoom-in;
+  transition: transform 0.28s var(--spring), box-shadow 0.28s ease, border-color 0.28s ease;
+}
+
+.shot-btn:hover {
+  transform: translateY(-4px);
+  box-shadow: var(--shadow-card-hover);
+  border-color: var(--border-strong);
+}
+
+.shot-btn:focus-visible {
+  outline: 2px solid var(--accent-blue);
+  outline-offset: 3px;
+}
+
+.shot-btn img {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 640 / 1416;
+  object-fit: cover;
+  background: var(--bg-tonal);
+}
+
+.shot-card figcaption {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  padding: 0 4px;
+  font-size: 12.5px;
+  line-height: 1.45;
+}
+
+.shot-card figcaption strong {
+  font-size: 13.5px;
+  font-weight: 700;
+  color: var(--text-primary);
+}
+
+.shot-card figcaption span {
+  color: var(--text-muted);
+}
+
+/* ==========================================================================
+   Download Cards
+   ========================================================================== */
+.download-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 20px;
+}
+
+.download-card {
+  padding: 28px;
+  border-radius: var(--radius-card);
+  background: var(--bg-surface);
+  border: 1px solid var(--border-hairline);
+  box-shadow: var(--shadow-card);
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.download-head {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+}
+
+.download-badge {
+  width: 44px;
+  height: 44px;
+  border-radius: 14px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.badge-android { background: var(--accent-teal-soft); color: var(--accent-teal); }
+.badge-harmony { background: var(--accent-blue-soft); color: var(--accent-blue); }
+
+.download-head h3 {
+  margin: 0;
+  font-size: 19px;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+}
+
+.download-sub {
+  margin: 3px 0 0;
+  font-size: 12.5px;
+  color: var(--text-muted);
+}
+
+.download-desc {
+  margin: 0;
+  font-size: 14.5px;
+  line-height: 1.68;
+  color: var(--text-secondary);
+}
+
+.download-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-top: 2px;
+}
+
+.download-hash {
+  margin: 0;
+  font-size: 12.5px;
+  color: var(--text-muted);
+  word-break: break-all;
+}
+
+/* ==========================================================================
+   FAQ
+   ========================================================================== */
+.faq-list {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 14px 20px;
+  align-items: start;
+}
+
+.faq-item {
+  border-radius: 20px;
+  background: var(--bg-surface);
+  border: 1px solid var(--border-hairline);
+  box-shadow: var(--shadow-card);
+  padding: 0 20px;
+  transition: border-color 0.22s ease, box-shadow 0.22s ease;
+}
+
+.faq-item[open] {
+  border-color: var(--border-strong);
+  box-shadow: var(--shadow-card-hover);
+}
+
+.faq-item summary {
+  list-style: none;
+  cursor: pointer;
+  padding: 18px 28px 18px 0;
+  position: relative;
+  font-size: 15px;
+  font-weight: 700;
+  letter-spacing: -0.01em;
+  color: var(--text-primary);
+}
+
+.faq-item summary::-webkit-details-marker { display: none; }
+
+.faq-item summary::after {
+  content: "+";
+  position: absolute;
+  right: 0;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 22px;
+  height: 22px;
+  border-radius: 50%;
+  background: var(--bg-tonal);
+  color: var(--text-secondary);
+  font-size: 15px;
+  font-weight: 600;
+  line-height: 22px;
+  text-align: center;
+  transition: transform 0.26s var(--spring), background-color 0.22s ease;
+}
+
+.faq-item[open] summary::after {
+  content: "−";
+  background: var(--ink-bg);
+  color: var(--ink-fg);
+}
+
+.faq-item p {
+  margin: 0 0 18px;
+  font-size: 14px;
+  line-height: 1.7;
+  color: var(--text-secondary);
+}
+
+/* ==========================================================================
+   Lightbox
+   ========================================================================== */
+.lightbox {
+  position: fixed;
+  inset: 0;
+  z-index: 200;
+  background: rgba(8, 10, 14, 0.82);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 24px;
+  animation: fadeIn 0.2s ease both;
+}
+
+.lightbox[hidden] { display: none; }
+
+.lightbox-figure {
+  margin: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 12px;
+  max-height: 100%;
+}
+
+.lightbox-figure img {
+  display: block;
+  max-height: calc(100vh - 110px);
+  max-width: min(92vw, 520px);
+  width: auto;
+  height: auto;
+  border-radius: 20px;
+  box-shadow: 0 30px 80px -20px rgba(0, 0, 0, 0.6);
+  background: #000;
+}
+
+.lightbox-figure figcaption {
+  color: #F4F5F7;
+  font-size: 13.5px;
+  text-align: center;
+}
+
+.lightbox-close {
+  position: absolute;
+  top: 18px;
+  right: 18px;
+  width: 42px;
+  height: 42px;
+  border-radius: 50%;
+  border: 1px solid rgba(255, 255, 255, 0.22);
+  background: rgba(255, 255, 255, 0.12);
+  color: #FFFFFF;
+  font-size: 24px;
+  line-height: 1;
+  cursor: pointer;
+  transition: background-color 0.2s ease, transform 0.2s var(--spring);
+}
+
+.lightbox-close:hover { background: rgba(255, 255, 255, 0.22); }
+.lightbox-close:active { transform: scale(0.94); }
+
+body.lightbox-open { overflow: hidden; }
+
+/* ==========================================================================
+   New Blocks Responsive
+   ========================================================================== */
+@media (max-width: 1024px) {
+  .shots-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .download-grid { grid-template-columns: 1fr; }
+  .faq-list { grid-template-columns: 1fr; }
+}
+
+@media (max-width: 640px) {
+  .shots-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
+  .download-card { padding: 22px 18px; }
+}
