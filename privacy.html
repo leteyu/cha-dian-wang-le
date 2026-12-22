@@ -86,7 +86,7 @@
       <h2 id="p2">2. 信息如何存储</h2>
       <ul>
         <li>所有数据均存储于您的设备本地应用沙箱内：HarmonyOS NEXT 版保存在系统 Preferences，Android 版保存在应用私有的 SharedPreferences；</li>
-        <li>学习通会话默认只驻留内存；仅当您主动开启「记住登录」时，HarmonyOS NEXT 版才会把会话写入系统安全资产库（Asset Store），Android 版由系统 CookieManager 保管；</li>
+        <li>学习通会话默认只驻留内存；仅当您主动开启「记住登录」时，HarmonyOS NEXT 版才会把会话写入系统安全资产库（Asset Store），Android 版则保存在应用私有存储（SharedPreferences）中，并在打开官方验证页时与系统 WebView CookieManager 同步；</li>
         <li>本应用<strong>不设有任何云端服务器</strong>，不会将您的任务数据或凭证上传至我们或第三方；</li>
         <li>数据保存期限：只要您未卸载应用或清除应用数据，数据将一直保留在本地；卸载或清除数据后即被永久删除，无法恢复。</li>
       </ul>
