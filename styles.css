@@ -4240,3 +4240,139 @@ body,
     display: none;
   }
 }
+
+/* ==========================================================================
+   SKILL-DRIVEN MOTION, INTERACTION & ACCESSIBILITY POLISH
+   (emil-design-eng · apple-design · mobile-native)
+   ========================================================================== */
+
+/* 1. Origin-Aware Popovers & Smooth Non-Zero Scale Entrances */
+.mobile-menu {
+  transform-origin: top right;
+}
+
+.dock-menu {
+  transform-origin: bottom center;
+  animation: dockMenuCraftIn 220ms var(--ease-out) both;
+}
+
+@keyframes dockMenuCraftIn {
+  from {
+    opacity: 0;
+    transform: translate3d(0, 10px, 0) scale(0.95);
+  }
+  to {
+    opacity: 1;
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+}
+
+.lightbox-figure {
+  animation: lightboxPopIn 220ms var(--ease-out) both;
+}
+
+@keyframes lightboxPopIn {
+  from {
+    opacity: 0;
+    transform: scale(0.96);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+/* 2. Choreographed Staggered Scroll Reveals (GPU transform + opacity only) */
+.reveal {
+  opacity: 0;
+  transform: translate3d(0, 10px, 0) scale(0.99);
+  transition: opacity 340ms var(--ease-out), transform 360ms var(--ease-out);
+}
+
+.reveal.is-visible {
+  opacity: 1;
+  transform: translate3d(0, 0, 0) scale(1);
+}
+
+.bento-grid .reveal:nth-child(2),
+.shots-grid .reveal:nth-child(2),
+.design-grid .reveal:nth-child(2),
+.release-layout .reveal:nth-child(2),
+.download-grid .reveal:nth-child(2) { transition-delay: 45ms; }
+
+.bento-grid .reveal:nth-child(3),
+.shots-grid .reveal:nth-child(3),
+.design-grid .reveal:nth-child(3) { transition-delay: 85ms; }
+
+.bento-grid .reveal:nth-child(4) { transition-delay: 115ms; }
+.bento-grid .reveal:nth-child(5) { transition-delay: 145ms; }
+.bento-grid .reveal:nth-child(6) { transition-delay: 170ms; }
+
+/* 3. Tactile Micro-Interactions & Instant Pointer-Down Press Detents */
+.status-trace-btn,
+.faq-item summary::after,
+.tel-metric,
+.tk {
+  transition: transform 150ms var(--ease-out), background-color 150ms ease, border-color 150ms ease, color 150ms ease;
+}
+
+.status-trace-btn:active,
+.theme-toggle:active,
+.carousel-arrow:active {
+  transform: scale(0.95);
+}
+
+.faq-item summary:active {
+  opacity: 0.72;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .status-trace-btn:hover {
+    background: var(--ink-bg);
+    color: var(--ink-fg);
+    border-color: transparent;
+  }
+
+  .btn-primary:hover,
+  .btn-nav-cta:hover {
+    transform: translateY(-1px);
+    box-shadow: 0 10px 22px -8px rgba(0, 0, 0, 0.42), inset 0 1px 0 rgba(255, 255, 255, 0.22);
+  }
+
+  .btn-secondary:hover {
+    background: var(--bg-subtle);
+    border-color: var(--border-strong);
+    transform: translateY(-1px);
+  }
+
+  .tel-metric:hover {
+    transform: translateY(-1px);
+  }
+
+  .tk:hover {
+    transform: scaleY(1.18);
+    transform-origin: bottom center;
+  }
+}
+
+/* 4. Keyboard Accessibility: Crisp Focus Rings */
+a:focus-visible,
+button:focus-visible,
+summary:focus-visible {
+  outline: 2px solid var(--accent-blue);
+  outline-offset: 2px;
+}
+
+/* 5. Reduced Motion: Cross-Fade Only, Zero Spatial Travel */
+@media (prefers-reduced-motion: reduce) {
+  .reveal {
+    opacity: 1;
+    transform: none;
+    transition: opacity 180ms ease;
+    transition-delay: 0ms !important;
+  }
+  .dock-menu,
+  .lightbox-figure {
+    animation: fadeIn 180ms ease both;
+  }
+}

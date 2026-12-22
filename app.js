@@ -1247,4 +1247,42 @@
       el.classList.add("is-visible");
     });
   }
+
+  /* ------------------------------------------------------------------------
+     5. Fieldnote Console Rail Wayfinding (Active Section Sync)
+     ------------------------------------------------------------------------ */
+  const railBtns = document.querySelectorAll(".console-rail .rail-btn");
+  if (railBtns.length > 0 && "IntersectionObserver" in window) {
+    const railMap = new Map();
+    railBtns.forEach(function (btn) {
+      const href = btn.getAttribute("href") || "";
+      if (href.startsWith("#")) {
+        const target = document.querySelector(href);
+        if (target) railMap.set(target, btn);
+      }
+    });
+    const setActiveRail = function (activeBtn) {
+      railBtns.forEach(function (b) {
+        b.classList.toggle("is-active", b === activeBtn);
+      });
+    };
+    const railObs = new IntersectionObserver(
+      function (entries) {
+        entries.forEach(function (entry) {
+          if (entry.isIntersecting && railMap.has(entry.target)) {
+            setActiveRail(railMap.get(entry.target));
+          }
+        });
+      },
+      { rootMargin: "-25% 0px -60% 0px", threshold: 0.01 }
+    );
+    railMap.forEach(function (_btn, el) {
+      railObs.observe(el);
+    });
+    railBtns.forEach(function (btn) {
+      btn.addEventListener("click", function () {
+        setActiveRail(btn);
+      });
+    });
+  }
 })();
