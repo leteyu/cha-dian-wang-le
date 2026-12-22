@@ -19,7 +19,7 @@
 
 ## 下载与获取（统一托管于 `cha-dian-wang-le-app`）
 
-- **Android v5.0.1 签名 APK**：https://github.com/leteyu/cha-dian-wang-le-app/releases/download/v5.0.1/chadianwangle-v5.0.1-signed.apk（165 KB · SHA-256 `0fe758dc…64ee`）
+- **Android v5.0.1 签名 APK**：https://github.com/leteyu/cha-dian-wang-le-app/releases/download/v5.0.1/chadianwangle-v5.0.1-signed.apk（165 KB · SHA-256 `2412457c…27d3`）
 - **HarmonyOS NEXT v3.4.2**：https://github.com/leteyu/cha-dian-wang-le-app/tree/main/harmonyos（不提供预签名 HAP，请拉取源码后使用 DevEco Studio 自行签名构建，或等待后续上架华为应用市场，敬请期待）
 
 ## 部署方式
