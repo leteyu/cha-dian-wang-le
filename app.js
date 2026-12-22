@@ -70,13 +70,13 @@
     all: {
       num: "174",
       unit: "KB",
-      badge: "↑ 0 字节云端上传",
-      note: "只读同步学习通，数据全存本机",
-      desc: "支持官方网页、扫码、密码与短信登录，绝不代签代交、不保存密码，离线同样流畅使用。",
+      badge: "无自建服务器",
+      note: "离线打包静态资源，直连学习通官方接口",
+      desc: "解决学习通消息分散、容易漏交作业和考试的问题。只读拉取各科截止时间，用系统闹钟和日历在本地提醒。",
       ctaText: "一键加速下载",
       ctaHref: "https://gh-proxy.com/https://github.com/leteyu/cha-dian-wang-le-app/releases/download/v5.0.3/chadianwangle-v5.0.3-signed.apk",
       calloutIco: "⚡",
-      calloutHtml: "<strong>Android v5.0.3 现已发布：</strong>国内网络推荐一键加速下载（由 gh-proxy.com 提供节点），旧版可直接覆盖升级并保留本地数据。",
+      calloutHtml: "<strong>Android v5.0.3（174 KB）：</strong>国内网络可用 gh-proxy.com 节点加速下载，直接覆盖旧版即可升级，保留本机数据。",
       calloutPText: "一键加速下载",
       calloutPHref: "https://gh-proxy.com/https://github.com/leteyu/cha-dian-wang-le-app/releases/download/v5.0.3/chadianwangle-v5.0.3-signed.apk",
       calloutSText: "GitHub 直链 →",
@@ -86,12 +86,12 @@
       num: "5.0.3",
       unit: "APK",
       badge: "174 KB · v2/v3 签名",
-      note: "Android 8.0+ 可直接覆盖升级",
-      desc: "单 Chromium 同内核同步防 9010，90° 零闪烁卡片详情与 5 级原生线性马达震动反馈，支持国内一键加速下载。",
+      note: "原生 Java + 离线 WebView · Android 8.0+",
+      desc: "同步与验证页共用同一 Chromium WebView，解决 TLS 指纹变化引发的反复 9010；AlarmManager 定时提醒 + VibrationEffect 线性马达震动。",
       ctaText: "加速下载 APK",
       ctaHref: "https://gh-proxy.com/https://github.com/leteyu/cha-dian-wang-le-app/releases/download/v5.0.3/chadianwangle-v5.0.3-signed.apk",
       calloutIco: "⚡",
-      calloutHtml: "<strong>Android v5.0.3 签名安装包（174 KB）：</strong>SHA-256 <code>5ea8bff8…c5b5</code>，支持直接覆盖旧版升级，本地数据完整保留。",
+      calloutHtml: "<strong>Android v5.0.3（174 KB）：</strong>SHA-256 <code>5ea8bff8…c5b5</code>，可直接覆盖旧版安装，保留本地任务与设置。",
       calloutPText: "一键加速下载",
       calloutPHref: "https://gh-proxy.com/https://github.com/leteyu/cha-dian-wang-le-app/releases/download/v5.0.3/chadianwangle-v5.0.3-signed.apk",
       calloutSText: "查看 Release →",
@@ -100,13 +100,13 @@
     harmony: {
       num: "3.4.3",
       unit: "NEXT",
-      badge: "开源自构 · API 24+",
-      note: "华为应用市场筹备上架中",
-      desc: "100% ArkTS / ArkUI 原生构建，单 ArkWeb 同内核同步、超通透冰晶玻璃卡片与 5 级线性马达触感。",
+      badge: "ArkTS / ArkUI · API 24+",
+      note: "源码自构 · 华为应用市场筹备中",
+      desc: "常驻隐藏 ArkWeb 复用 WebCookieManager 解决 9010 拦截；ReminderAgent 本地提醒、CalendarManager 写入考试日历、AssetStoreKit 加密存会话。",
       ctaText: "获取鸿蒙源码",
       ctaHref: "https://github.com/leteyu/cha-dian-wang-le-app/tree/main/harmonyos",
       calloutIco: "◇",
-      calloutHtml: "<strong>HarmonyOS NEXT v3.4.3：</strong>不分发预签名 HAP，可拉取仓库 <code>harmonyos/</code> 工程自行签名构建，华为应用市场筹备上架中，敬请期待。",
+      calloutHtml: "<strong>HarmonyOS NEXT v3.4.3：</strong>不分发预签名 HAP，需用 DevEco Studio 拉取 <code>harmonyos/</code> 源码自行签名构建，华为应用市场筹备上架中。",
       calloutPText: "获取鸿蒙源码",
       calloutPHref: "https://github.com/leteyu/cha-dian-wang-le-app/tree/main/harmonyos",
       calloutSText: "反馈与建议 →",
@@ -154,7 +154,7 @@
      4. Unified Tab Navigation (Rail + Sidebar + Inline Tabs)
      ------------------------------------------------------------------------ */
   const TAB_TITLES = {
-    features: "核心功能与能力",
+    features: "技术实现与解决的问题",
     screens: "真机界面截图",
     releases: "双端更新日志",
     faq: "常见问题",
@@ -372,27 +372,7 @@
         if (!target) return;
         target.done = true;
         showQueueToast(target.title, target.id);
-        if (queueAddForm && queueAddInput) {
-    queueAddForm.addEventListener("submit", function (e) {
-      e.preventDefault();
-      const title = queueAddInput.value.trim();
-      if (!title) return;
-      queue.unshift({
-        id: "LOCAL-" + String(queue.length + 1).padStart(2, "0"),
-        due: "明日 23:59",
-        urgent: false,
-        title: title,
-        sub: "本机新建 · 仅保存在当前设备",
-        detail: "来源：本机创建 · 可设置截止前闹钟提醒与 25 分钟番茄专注。",
-        done: false,
-        open: false,
-      });
-      queueAddInput.value = "";
-      renderQueue();
-    });
-  }
-
-  renderQueue();
+        renderQueue();
       });
     });
 
@@ -402,27 +382,7 @@
         const target = queue.find(function (x) { return x.id === id; });
         if (!target) return;
         target.open = !target.open;
-        if (queueAddForm && queueAddInput) {
-    queueAddForm.addEventListener("submit", function (e) {
-      e.preventDefault();
-      const title = queueAddInput.value.trim();
-      if (!title) return;
-      queue.unshift({
-        id: "LOCAL-" + String(queue.length + 1).padStart(2, "0"),
-        due: "明日 23:59",
-        urgent: false,
-        title: title,
-        sub: "本机新建 · 仅保存在当前设备",
-        detail: "来源：本机创建 · 可设置截止前闹钟提醒与 25 分钟番茄专注。",
-        done: false,
-        open: false,
-      });
-      queueAddInput.value = "";
-      renderQueue();
-    });
-  }
-
-  renderQueue();
+        renderQueue();
       });
     });
   }
@@ -434,27 +394,7 @@
       if (target) target.done = false;
       if (queueToast) queueToast.hidden = true;
       lastDoneId = null;
-      if (queueAddForm && queueAddInput) {
-    queueAddForm.addEventListener("submit", function (e) {
-      e.preventDefault();
-      const title = queueAddInput.value.trim();
-      if (!title) return;
-      queue.unshift({
-        id: "LOCAL-" + String(queue.length + 1).padStart(2, "0"),
-        due: "明日 23:59",
-        urgent: false,
-        title: title,
-        sub: "本机新建 · 仅保存在当前设备",
-        detail: "来源：本机创建 · 可设置截止前闹钟提醒与 25 分钟番茄专注。",
-        done: false,
-        open: false,
-      });
-      queueAddInput.value = "";
       renderQueue();
-    });
-  }
-
-  renderQueue();
     });
   }
 
@@ -463,27 +403,7 @@
       queue = INITIAL_QUEUE.map(function (x) { return Object.assign({}, x); });
       if (queueToast) queueToast.hidden = true;
       lastDoneId = null;
-      if (queueAddForm && queueAddInput) {
-    queueAddForm.addEventListener("submit", function (e) {
-      e.preventDefault();
-      const title = queueAddInput.value.trim();
-      if (!title) return;
-      queue.unshift({
-        id: "LOCAL-" + String(queue.length + 1).padStart(2, "0"),
-        due: "明日 23:59",
-        urgent: false,
-        title: title,
-        sub: "本机新建 · 仅保存在当前设备",
-        detail: "来源：本机创建 · 可设置截止前闹钟提醒与 25 分钟番茄专注。",
-        done: false,
-        open: false,
-      });
-      queueAddInput.value = "";
       renderQueue();
-    });
-  }
-
-  renderQueue();
     });
   }
 
