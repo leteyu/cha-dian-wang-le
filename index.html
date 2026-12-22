@@ -7,9 +7,9 @@
   <title>差点忘了 · 极简学习任务与考试提醒（HarmonyOS NEXT v3.4.3 / Android v5.0.3）</title>
   <meta name="description" content="差点忘了是一款本机运行的学习任务与考试提醒工具：Apple Studio 冷画布上的六色流光液态玻璃卡片、90° 丝滑卡片详情展开、卡包 / 清单 / 全部 / 工具四槽液态玻璃胶囊 Dock、上滑完成、超星学习通只读同步与本地定时提醒。提供 HarmonyOS NEXT（v3.4.3）与 Android 版（v5.0.3）。">
   <meta name="keywords" content="差点忘了,学习通,超星,作业提醒,考试倒计时,任务管理,HarmonyOS NEXT,Android,鸿蒙,液态玻璃,学习任务提醒">
-  <meta name="theme-color" id="themeColorMeta" content="#FCF9F7">
-  <meta name="theme-color" media="(prefers-color-scheme: light)" content="#FCF9F7">
-  <meta name="theme-color" media="(prefers-color-scheme: dark)" content="#141210">
+  <meta name="theme-color" id="themeColorMeta" content="#ECEFF2">
+  <meta name="theme-color" media="(prefers-color-scheme: light)" content="#ECEFF2">
+  <meta name="theme-color" media="(prefers-color-scheme: dark)" content="#121417">
   <link rel="canonical" href="https://leteyu.github.io/cha-dian-wang-le/">
   <meta property="og:title" content="差点忘了 · Apple Studio 级极简学习任务与考试提醒">
   <meta property="og:description" content="重要截止，再也不会差点忘了。Apple Studio 冷画布、六色流光液态玻璃卡片、90° 详情展开、四槽胶囊 Dock 与学习通只读同步，数据只存在你的设备上。">
@@ -38,7 +38,7 @@
       var dark = saved ? saved === "dark" : window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches;
       if (dark) document.documentElement.setAttribute("data-theme", "dark");
       var meta = document.getElementById("themeColorMeta");
-      if (meta) meta.setAttribute("content", dark ? "#141210" : "#FCF9F7");
+      if (meta) meta.setAttribute("content", dark ? "#121417" : "#ECEFF2");
     })();
   </script>
 </head>
@@ -98,45 +98,119 @@
   </header>
 
   <main>
-    <!-- Editorial Tactile Hero Section (Craft Warm Paper + Sky Stage + Real Product) -->
-    <section class="hero-editorial section-container">
-      <div class="hero-editorial-stage reveal">
-        <!-- Layered daylight sky & torn-paper material backdrop (decorative, zero text overlap) -->
-        <div class="hero-sky-field" aria-hidden="true"></div>
-        <svg class="hero-paper-collage" viewBox="0 0 1200 220" preserveAspectRatio="none" aria-hidden="true">
-          <path class="paper-strip-back" d="M0,128 L38,118 L74,132 L116,115 L158,129 L204,114 L248,128 L296,116 L342,130 L394,118 L442,132 L492,120 L544,134 L598,118 L652,132 L706,114 L760,128 L814,112 L868,126 L924,114 L980,128 L1038,116 L1096,130 L1152,118 L1200,126 L1200,220 L0,220 Z" />
-          <path class="paper-strip-warm" d="M740,148 C830,118 935,102 1040,110 C1105,115 1158,128 1200,138 L1200,220 L700,220 Z" />
-          <path class="paper-strip-front" d="M0,164 C160,144 310,152 470,164 C640,176 820,154 990,158 C1080,160 1148,168 1200,174 L1200,220 L0,220 Z" />
-        </svg>
-
-        <div class="hero-copy">
-          <div class="badge-pill badge-studio">
-            <span class="badge-dot" aria-hidden="true"></span>
-            <span>HarmonyOS NEXT v3.4.3 · Android v5.0.3</span>
+    <!-- Fieldnote Machined-Ceramic Console Hero -->
+    <section class="hero-console-wrap section-container">
+      <div class="console-chassis reveal">
+        <!-- Hardware Top Bezel -->
+        <div class="console-bezel-bar">
+          <div class="bezel-dots" aria-hidden="true">
+            <span class="dot-coral"></span>
+            <span class="dot-amber"></span>
+            <span class="dot-slate"></span>
           </div>
-
-          <h1 class="hero-title">重要截止，<br>再也不会差点忘了</h1>
-
-          <p class="hero-subtitle">
-            完全运行在本机的学习任务与考试提醒工具。流光冰晶卡片、90° 丝滑详情展开与学习通只读同步，让每个截止时间都清晰从容。
-          </p>
-
-          <div class="hero-actions">
-            <a class="btn btn-primary" href="https://gh-proxy.com/https://github.com/leteyu/cha-dian-wang-le-app/releases/download/v5.0.3/chadianwangle-v5.0.3-signed.apk" target="_blank" rel="noopener noreferrer">
-              <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M13 2L3 14h7l-1 8 10-12h-7l1-8z"></path></svg>
-              一键加速下载 APK
-            </a>
-            <a class="btn btn-secondary" href="https://github.com/leteyu/cha-dian-wang-le-app/releases/download/v5.0.3/chadianwangle-v5.0.3-signed.apk" target="_blank" rel="noopener noreferrer">
-              GitHub 直链
-            </a>
-            <a class="btn btn-secondary" href="https://github.com/leteyu/cha-dian-wang-le-app" target="_blank" rel="noopener noreferrer">
-              双端源码
-            </a>
-          </div>
+          <span class="bezel-crumb">CHADIANWANGLE / LOCAL STUDY CONSOLE</span>
+          <span class="bezel-pill-lime">v5.0.3 · v3.4.3</span>
         </div>
 
-        <!-- Interactive Phone Mockup rising from tactile paper stage -->
-        <div class="hero-stage" id="interactive-demo">
+        <div class="console-body">
+          <!-- Left Obsidian Vertical Rail (Desktop) -->
+          <aside class="console-rail" aria-label="快捷导航">
+            <a class="rail-btn is-active" href="#top" title="总览" aria-label="总览">
+              <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="7" rx="1.5"></rect><rect x="14" y="3" width="7" height="7" rx="1.5"></rect><rect x="3" y="14" width="7" height="7" rx="1.5"></rect><rect x="14" y="14" width="7" height="7" rx="1.5"></rect></svg>
+            </a>
+            <a class="rail-btn" href="#features" title="功能" aria-label="功能">
+              <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2L2 7l10 5 10-5-10-5z"></path><path d="M2 17l10 5 10-5"></path><path d="M2 12l10 5 10-5"></path></svg>
+            </a>
+            <a class="rail-btn" href="#screens" title="实机截图" aria-label="实机截图">
+              <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="2" width="14" height="20" rx="3"></rect><path d="M11 18h2"></path></svg>
+            </a>
+            <a class="rail-btn" href="#release" title="版本动态" aria-label="版本动态">
+              <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"></circle><path d="M12 7v5l3 2"></path></svg>
+            </a>
+            <a class="rail-btn" href="#download" title="下载" aria-label="下载">
+              <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12"></path><path d="M7 10l5 5 5-5"></path><path d="M5 21h14"></path></svg>
+            </a>
+            <div class="rail-meter" aria-hidden="true">
+              <span class="rail-meter-lbl">24H</span>
+              <span class="rail-tick"></span><span class="rail-tick"></span><span class="rail-tick is-lime"></span>
+              <span class="rail-tick"></span><span class="rail-tick is-coral"></span><span class="rail-tick"></span>
+              <span class="rail-tick is-lime"></span><span class="rail-tick"></span><span class="rail-tick"></span>
+            </div>
+            <span class="rail-vertical-tag" aria-hidden="true">CHADIAN · CONSOLE</span>
+          </aside>
+
+          <!-- Main Telemetry & Copy Column -->
+          <div class="console-main-col">
+            <div class="console-head-row">
+              <div>
+                <div class="mono-eyebrow">CHADIANWANGLE / OVERVIEW</div>
+                <h1 class="hero-title">重要截止，<br>再也不会差点忘了</h1>
+              </div>
+            </div>
+
+            <p class="hero-subtitle">
+              完全运行在本机的学习任务与考试提醒工具。超通透冰晶流光卡片、90° 零闪烁详情展开、5 级线性马达触感与单内核学习通只读同步，把每一项截止时间理得清清楚楚。
+            </p>
+
+            <div class="hero-actions">
+              <a class="btn btn-primary" href="https://gh-proxy.com/https://github.com/leteyu/cha-dian-wang-le-app/releases/download/v5.0.3/chadianwangle-v5.0.3-signed.apk" target="_blank" rel="noopener noreferrer">
+                <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M13 2L3 14h7l-1 8 10-12h-7l1-8z"></path></svg>
+                一键加速下载 APK
+              </a>
+              <a class="btn btn-secondary" href="https://github.com/leteyu/cha-dian-wang-le-app/releases/download/v5.0.3/chadianwangle-v5.0.3-signed.apk" target="_blank" rel="noopener noreferrer">
+                GitHub 直链
+              </a>
+              <a class="btn btn-secondary" href="https://github.com/leteyu/cha-dian-wang-le-app" target="_blank" rel="noopener noreferrer">
+                双端源码
+              </a>
+            </div>
+
+            <!-- Tactile Hardware Telemetry Module (Fieldnote Signature) -->
+            <div class="telemetry-card" aria-label="核心运行指标">
+              <div class="telemetry-top">
+                <span class="telemetry-title">双端运行规格</span>
+                <span class="telemetry-legend">
+                  <i class="leg-dot leg-lime"></i> 本机零追踪
+                  <i class="leg-dot leg-dark"></i> 同内核同步
+                  <i class="leg-dot leg-coral"></i> 防误操作
+                </span>
+              </div>
+
+              <div class="telemetry-metrics">
+                <div class="tel-metric">
+                  <div class="tel-num">174<small>KB</small></div>
+                  <div class="tel-sub"><span class="lime-tag">Android v5.0.3</span> 签名直装</div>
+                </div>
+                <div class="tel-metric">
+                  <div class="tel-num">3.4.3</div>
+                  <div class="tel-sub"><span class="slate-tag">HarmonyOS NEXT</span> 原生 ArkTS</div>
+                </div>
+                <div class="tel-metric">
+                  <div class="tel-num">0<small>上传</small></div>
+                  <div class="tel-sub"><span class="slate-tag">100% 本地</span> 无服务器</div>
+                </div>
+              </div>
+
+              <!-- 24-Tick Tactile Equalizer Strip -->
+              <div class="tick-strip" aria-hidden="true">
+                <span class="tk h2"></span><span class="tk h3"></span><span class="tk h4"></span><span class="tk h3"></span>
+                <span class="tk h5"></span><span class="tk h6"></span><span class="tk h4"></span><span class="tk h7 is-lime"></span>
+                <span class="tk h8 is-lime"></span><span class="tk h6"></span><span class="tk h5"></span><span class="tk h4"></span>
+                <span class="tk h6"></span><span class="tk h7"></span><span class="tk h5 is-coral"></span><span class="tk h4"></span>
+                <span class="tk h6"></span><span class="tk h8 is-lime"></span><span class="tk h7 is-lime"></span><span class="tk h5"></span>
+                <span class="tk h4"></span><span class="tk h5"></span><span class="tk h3"></span><span class="tk h4"></span>
+              </div>
+
+              <div class="telemetry-status-bar">
+                <span class="status-dot-pulse" aria-hidden="true"></span>
+                <span class="status-msg"><strong>单 WebView 同内核同步</strong> · 聚合优先低频串行，遇 9010 官方页验证自动恢复</span>
+                <a class="status-trace-btn" href="#release">日志 →</a>
+              </div>
+            </div>
+          </div>
+
+          <!-- Right Recessed Ceramic Bay: Real Interactive Phone Mockup -->
+          <div class="console-phone-col" id="interactive-demo">
         <div class="phone-shell" aria-label="差点忘了可交互演示手机">
           <div class="phone-screen">
             <!-- Status Bar -->
@@ -319,30 +393,6 @@
               </div>
             </div>
           </div>
-        </div>
-      </div>
-
-      <!-- Editorial 3-Column Index Strip (Craft 01 / 02 / 03 cadence) -->
-      <div class="hero-editorial-index reveal" aria-label="核心亮点索引">
-        <div class="editorial-index-item">
-          <span class="editorial-num">01</span>
-          <div>
-            <strong>超通透冰晶卡包</strong>
-            <span>六色虹彩玻璃 · 5 级线性马达</span>
-          </div>
-        </div>
-        <div class="editorial-index-item">
-          <span class="editorial-num">02</span>
-          <div>
-            <strong>90° 零闪烁详情展开</strong>
-            <span>任务详情置顶 · 防误操作保护</span>
-          </div>
-        </div>
-        <div class="editorial-index-item">
-          <span class="editorial-num">03</span>
-          <div>
-            <strong>本机运行 · 零追踪</strong>
-            <span>同内核只读同步 · 数据只存本机</span>
           </div>
         </div>
       </div>

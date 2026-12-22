@@ -31,7 +31,7 @@
     }
     const themeColorMeta = document.getElementById("themeColorMeta");
     if (themeColorMeta) {
-      themeColorMeta.setAttribute("content", theme === "dark" ? "#141210" : "#FCF9F7");
+      themeColorMeta.setAttribute("content", theme === "dark" ? "#121417" : "#ECEFF2");
     }
     if (persist) {
       try {
