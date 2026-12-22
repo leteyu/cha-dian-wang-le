@@ -17,10 +17,10 @@
 - **6 张最新真机实拍截图**（`assets/shots/`）：含最新 HarmonyOS NEXT v3.4.2 流光卡包与 90° 卡片详情实拍，点击支持高清 Lightbox 放大预览
 - 浅色 / 深色主题无缝切换（`localStorage: cdwl-theme`）、响应式导航与滚动 Reveal 动效
 
-## 下载链接（统一托管于 `cha-dian-wang-le-app`）
+## 下载与获取（统一托管于 `cha-dian-wang-le-app`）
 
-- Android v5.0.1 签名 APK：https://github.com/leteyu/cha-dian-wang-le-app/releases/download/v5.0.1/chadianwangle-v5.0.1-signed.apk（165 KB · SHA-256 `93e1cbdc…05ae`）
-- HarmonyOS NEXT v3.4.2 签名 HAP：https://github.com/leteyu/cha-dian-wang-le-app/releases/download/v5.0.1/chadianwangle-harmonyos-v3.4.2-signed.hap（2.73 MB · SHA-256 `da0c2d49…091a`）
+- **Android v5.0.1 签名 APK**：https://github.com/leteyu/cha-dian-wang-le-app/releases/download/v5.0.1/chadianwangle-v5.0.1-signed.apk（165 KB · SHA-256 `93e1cbdc…05ae`）
+- **HarmonyOS NEXT v3.4.2**：https://github.com/leteyu/cha-dian-wang-le-app/tree/main/harmonyos（不提供预签名 HAP，请拉取源码后使用 DevEco Studio 配置签名自行构建）
 
 ## 部署方式
 
