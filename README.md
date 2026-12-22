@@ -20,7 +20,7 @@
 ## 下载与获取（统一托管于 `cha-dian-wang-le-app`）
 
 - **Android v5.0.2 签名 APK（国内加速）**：https://gh-proxy.com/https://github.com/leteyu/cha-dian-wang-le-app/releases/download/v5.0.2/chadianwangle-v5.0.2-signed.apk
-- **Android v5.0.2 签名 APK（GitHub 直链）**：https://github.com/leteyu/cha-dian-wang-le-app/releases/download/v5.0.2/chadianwangle-v5.0.2-signed.apk（165 KB · SHA-256 `8c8aeecf…8cfa`）
+- **Android v5.0.2 签名 APK（GitHub 直链）**：https://github.com/leteyu/cha-dian-wang-le-app/releases/download/v5.0.2/chadianwangle-v5.0.2-signed.apk（165 KB · SHA-256 `883ef777…2c35`）
 - **HarmonyOS NEXT v3.4.2**：https://github.com/leteyu/cha-dian-wang-le-app/tree/main/harmonyos（不提供预签名 HAP，请拉取源码后使用 DevEco Studio 自行签名构建，或等待后续上架华为应用市场，敬请期待）
 
 ## 部署方式
