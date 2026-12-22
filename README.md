@@ -5,7 +5,7 @@
 **https://leteyu.github.io/cha-dian-wang-le/**
 
 - 双端源码 & 安装包仓库：**https://github.com/leteyu/cha-dian-wang-le-app**
-- 统一 Release 下载：**https://github.com/leteyu/cha-dian-wang-le-app/releases/tag/v5.0.1**
+- 统一 Release 下载：**https://github.com/leteyu/cha-dian-wang-le-app/releases/tag/v5.0.2**
 - 用户协议：https://leteyu.github.io/cha-dian-wang-le/agreement.html
 - 隐私政策：https://leteyu.github.io/cha-dian-wang-le/privacy.html
 
@@ -19,8 +19,8 @@
 
 ## 下载与获取（统一托管于 `cha-dian-wang-le-app`）
 
-- **Android v5.0.1 签名 APK（国内加速）**：https://gh-proxy.com/https://github.com/leteyu/cha-dian-wang-le-app/releases/download/v5.0.1/chadianwangle-v5.0.1-signed.apk
-- **Android v5.0.1 签名 APK（GitHub 直链）**：https://github.com/leteyu/cha-dian-wang-le-app/releases/download/v5.0.1/chadianwangle-v5.0.1-signed.apk（169 KB · SHA-256 `d9da5e79…04b4`）
+- **Android v5.0.2 签名 APK（国内加速）**：https://gh-proxy.com/https://github.com/leteyu/cha-dian-wang-le-app/releases/download/v5.0.2/chadianwangle-v5.0.2-signed.apk
+- **Android v5.0.2 签名 APK（GitHub 直链）**：https://github.com/leteyu/cha-dian-wang-le-app/releases/download/v5.0.2/chadianwangle-v5.0.2-signed.apk（165 KB · SHA-256 `8c8aeecf…8cfa`）
 - **HarmonyOS NEXT v3.4.2**：https://github.com/leteyu/cha-dian-wang-le-app/tree/main/harmonyos（不提供预签名 HAP，请拉取源码后使用 DevEco Studio 自行签名构建，或等待后续上架华为应用市场，敬请期待）
 
 ## 部署方式
