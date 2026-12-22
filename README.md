@@ -9,10 +9,10 @@
 
 ## 当前内容
 
-- 展示 **HarmonyOS NEXT 版 v3.4.2**（`com.chadianwang.reminder`，API 24+）与 **Android 原生版 v5.0.0**（`com.chadianwangle.v5`，Android 8.0+）两个平台
+- 展示 **HarmonyOS NEXT 版 v3.4.2**（`com.chadianwang.reminder`，API 24+）与 **Android 版 v5.0.1**（`com.chadianwangle.app`，Android 8.0+）两个平台
 - 可交互手机演示（对齐最新版界面）：暖纸感画布、六色装帧卡片、四槽液态玻璃胶囊 Dock（卡包 / 清单 / 全部 / 工具）、「全部」弹出切换卡片状态菜单、「工具」弹出快捷操作菜单、清单搜索与多选、今日到期 / 48h 临近 / 考试 / 已逾期 / 已置顶筛选、只看作业 / 考试、上滑完成与撤销、快速新建、重置
 - 6 张最新真机截图（`assets/shots/`，640×1515）：前 4 张为 HarmonyOS NEXT 新版界面（卡包、全部卡片清单、切换卡片状态菜单、快捷操作菜单），后 2 张为 Android 新版界面（任务清单、卡包）；点击可放大预览（Lightbox）
-  - 说明：Android 两张截图来自正在打磨的新版界面（`com.chadianwangle.app`），当前发布下载仍为 Android 原生版 v5.0.0（`com.chadianwangle.v5`），页面内已注明
+  - 说明：Android 两张截图来自已发布的 Android 版 v5.0.1（`com.chadianwangle.app`），下载区提供同一版本的签名 APK；另有纯原生 Java 卡片堆版（`com.chadianwangle.v5`）的 v5.0.1 在 `leteyu/chadian-native-v5` 仓库发布
 - 核心能力 Bento、设计语言（暖纸画布 / 六色装帧卡片 / 四槽胶囊 Dock 与弹性菜单）、双平台版本动态、下载区、常见问题
 - 浅色 / 深色主题切换（`localStorage: cdwl-theme`）、移动端抽屉菜单、滚动 Reveal 动效
 - 协议页与隐私政策已覆盖 HarmonyOS NEXT 与 Android 两个版本，更新日期 2026-12-22
@@ -61,6 +61,7 @@ python3 -m http.server 8080
 
 - 应用版本升级时，需同步更新：`index.html`（hero 徽标、版本动态、下载区、footer）、`agreement.html` / `privacy.html`（版本号、适用版本、更新日期）以及本 README。
 - 下载链接指向 GitHub Release 资产：
-  - Android：https://github.com/leteyu/chadian-native-v5/releases/download/v5.0.0/chadianwangle-v5.0.0-native-signed.apk
+  - Android：https://github.com/leteyu/cha-dian-wang-le-android/releases/download/v5.0.1/chadianwangle-v5.0.1-signed.apk（v5.0.1 · 165 KB · SHA-256 `93e1cbdc…05ae`）
+  - Android 原生版（纯原生 Java 卡片堆）：https://github.com/leteyu/chadian-native-v5/releases/download/v5.0.1/chadianwangle-v5.0.1-native-signed.apk
   - HarmonyOS：https://github.com/leteyu/cha-dian-wang-le
 - 站点全部使用相对路径，可直接部署在任意子路径下。
