@@ -153,18 +153,18 @@
 
           <div class="ws-group">
             <div class="ws-group-lbl">LIVE STATUS</div>
-            <div class="ws-stat-row">
+            <button class="ws-stat-btn" data-jump-faq="0" type="button">
               <span class="ws-stat-name"><i class="dot dot-lime"></i>本机零追踪</span>
               <span class="ws-stat-val">0 上传</span>
-            </div>
-            <div class="ws-stat-row">
+            </button>
+            <button class="ws-stat-btn" data-jump-faq="1" type="button">
               <span class="ws-stat-name"><i class="dot dot-hatch"></i>同内核同步</span>
               <span class="ws-stat-val">只读</span>
-            </div>
-            <div class="ws-stat-row">
+            </button>
+            <button class="ws-stat-btn" data-jump-faq="2" type="button">
               <span class="ws-stat-name"><i class="dot dot-coral"></i>9010 合规</span>
               <span class="ws-stat-val">官方页</span>
-            </div>
+            </button>
           </div>
 
           <div class="ws-group">
@@ -216,9 +216,9 @@
                 <button class="seg-btn" data-platform="android" type="button" role="tab" aria-selected="false">Android</button>
                 <button class="seg-btn" data-platform="harmony" type="button" role="tab" aria-selected="false">鸿蒙</button>
               </div>
-              <a class="btn-obsidian" href="https://gh-proxy.com/https://github.com/leteyu/cha-dian-wang-le-app/releases/download/v5.0.3/chadianwangle-v5.0.3-signed.apk" target="_blank" rel="noopener noreferrer">
+              <a class="btn-obsidian" id="headerPrimaryCta" href="https://gh-proxy.com/https://github.com/leteyu/cha-dian-wang-le-app/releases/download/v5.0.3/chadianwangle-v5.0.3-signed.apk" target="_blank" rel="noopener noreferrer">
                 <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M13 2L3 14h7l-1 8 10-12h-7l1-8z"></path></svg>
-                一键加速下载
+                <span id="headerPrimaryCtaText">一键加速下载</span>
               </a>
             </div>
           </div>
@@ -269,40 +269,27 @@
                 </div>
               </div>
 
-              <!-- Right Stepped 24H Activity Chart (1:1 Fieldnote Chart Aesthetic) -->
-              <div class="tel-chart-wrap" aria-hidden="true">
+              <!-- Right Live 7-Day Trend Chart (Synced with Interactive Task Queue!) -->
+              <div class="tel-chart-wrap" aria-label="7 日任务完成节奏演示图">
                 <div class="chart-badges">
-                  <span class="chart-note-pill"><i class="dot dot-coral"></i> 90° 零闪烁展开 · 5 级线性马达</span>
-                  <span class="chart-now-pill"><i class="dot dot-lime"></i> LIVE · v5.0.3</span>
+                  <span class="chart-note-pill"><i class="dot dot-coral"></i> 7 日学习复盘 · 联动右侧待办</span>
+                  <span class="chart-now-pill" id="chartLivePill"><i class="dot dot-lime"></i> 今日完成 2/5</span>
                 </div>
                 <div class="step-chart">
                   <div class="chart-grid-lines">
                     <span></span><span></span><span></span><span></span>
                   </div>
-                  <div class="chart-bars">
-                    <div class="cbar" style="--h:14%"></div>
-                    <div class="cbar" style="--h:20%"></div>
-                    <div class="cbar" style="--h:32%"></div>
-                    <div class="cbar" style="--h:48%"></div>
-                    <div class="cbar" style="--h:26%"></div>
-                    <div class="cbar" style="--h:18%"></div>
-                    <div class="cbar" style="--h:28%"></div>
-                    <div class="cbar is-peak" style="--h:42%"></div>
-                    <div class="cbar is-peak" style="--h:68%"></div>
-                    <div class="cbar is-peak" style="--h:82%"></div>
-                    <div class="cbar is-coral-cap" style="--h:92%"></div>
-                    <div class="cbar is-peak" style="--h:74%"></div>
-                    <div class="cbar is-now-line" style="--h:62%"></div>
-                    <div class="cbar is-lime-bar" style="--h:24%"></div>
-                    <div class="cbar is-lime-bar" style="--h:30%"></div>
-                    <div class="cbar is-lime-bar" style="--h:18%"></div>
-                    <div class="cbar" style="--h:16%"></div>
-                    <div class="cbar" style="--h:22%"></div>
-                    <div class="cbar" style="--h:14%"></div>
-                    <div class="cbar" style="--h:12%"></div>
+                  <div class="chart-bars chart-bars-7d" id="trendChartBars">
+                    <div class="cbar-col"><div class="cbar" style="--h:42%"></div></div>
+                    <div class="cbar-col"><div class="cbar is-peak" style="--h:68%"></div></div>
+                    <div class="cbar-col"><div class="cbar" style="--h:54%"></div></div>
+                    <div class="cbar-col"><div class="cbar is-coral-cap" style="--h:84%"></div></div>
+                    <div class="cbar-col"><div class="cbar is-peak" style="--h:62%"></div></div>
+                    <div class="cbar-col"><div class="cbar" style="--h:48%"></div></div>
+                    <div class="cbar-col"><div class="cbar is-lime-bar" id="todayTrendBar" style="--h:44%"></div></div>
                   </div>
                   <div class="chart-axis">
-                    <span>00</span><span>04</span><span>08</span><span>12</span><span>16</span><span>20</span><span>24</span>
+                    <span>周一</span><span>周二</span><span>周三</span><span>周四</span><span>周五</span><span>周六</span><span>今日</span>
                   </div>
                 </div>
               </div>
@@ -311,12 +298,12 @@
             <!-- Bottom Status Callout Strip inside Telemetry Card -->
             <div class="callout-strip">
               <div class="callout-left">
-                <span class="callout-ico" aria-hidden="true">⚡</span>
-                <p><strong>Android v5.0.3 现已发布：</strong>国内网络推荐一键加速下载（由 gh-proxy.com 提供节点），旧版可直接覆盖升级并保留本地数据。</p>
+                <span class="callout-ico" id="calloutIco" aria-hidden="true">⚡</span>
+                <p id="calloutCopy"><strong>Android v5.0.3 现已发布：</strong>国内网络推荐一键加速下载（由 gh-proxy.com 提供节点），旧版可直接覆盖升级并保留本地数据。</p>
               </div>
               <div class="callout-actions">
-                <a class="btn-obsidian-sm" href="https://gh-proxy.com/https://github.com/leteyu/cha-dian-wang-le-app/releases/download/v5.0.3/chadianwangle-v5.0.3-signed.apk" target="_blank" rel="noopener noreferrer">一键加速下载</a>
-                <a class="btn-ceramic-sm" href="https://github.com/leteyu/cha-dian-wang-le-app/releases/download/v5.0.3/chadianwangle-v5.0.3-signed.apk" target="_blank" rel="noopener noreferrer">GitHub 直链 →</a>
+                <a class="btn-obsidian-sm" id="calloutPrimaryBtn" href="https://gh-proxy.com/https://github.com/leteyu/cha-dian-wang-le-app/releases/download/v5.0.3/chadianwangle-v5.0.3-signed.apk" target="_blank" rel="noopener noreferrer">一键加速下载</a>
+                <a class="btn-ceramic-sm" id="calloutSecondaryBtn" href="https://github.com/leteyu/cha-dian-wang-le-app/releases/download/v5.0.3/chadianwangle-v5.0.3-signed.apk" target="_blank" rel="noopener noreferrer">GitHub 直链 →</a>
               </div>
             </div>
           </section>
@@ -417,6 +404,7 @@
                     <span class="status-pill is-lime-pill">● 双端统一</span>
                   </div>
                 </div>
+              <div class="wf-empty" id="featureSearchEmpty" hidden>没有匹配的功能项，可切换「常见问题」或清空搜索词。</div>
               </div>
 
               <!-- Tab 2: Real Device Screenshots -->
@@ -525,16 +513,31 @@
                 <!-- Interactive items rendered by app.js -->
               </div>
 
+              <form class="queue-add-form" id="queueAddForm">
+                <input id="queueAddInput" type="text" maxlength="26" enterkeyhint="done" placeholder="输入临时作业或考试，回车添加…" aria-label="新建演示待办">
+                <button class="btn-ceramic-sm" type="submit">+ 添加</button>
+              </form>
+
               <div class="queue-toast" id="queueToast" role="status" aria-live="polite" hidden>
                 <span id="queueToastText">已完成</span>
                 <button id="queueUndoBtn" type="button">撤销</button>
               </div>
 
               <div class="queue-foot">
-                <span>点击「完成」体验即时反馈 · 随时可撤销</span>
+                <span>完成或新增待办将实时同步到上方 7 日复盘图表</span>
               </div>
             </section>
           </div>
+
+          <!-- Compact Mobile/Tablet Footer Links (visible when sidebar is tucked in drawer) -->
+          <footer class="well-mobile-footer">
+            <span>差点忘了 · Android v5.0.3 · HarmonyOS v3.4.3</span>
+            <div class="well-mobile-links">
+              <a href="https://github.com/leteyu/cha-dian-wang-le-app" target="_blank" rel="noopener noreferrer">源码仓库</a>
+              <a href="./privacy.html">隐私政策</a>
+              <a href="./agreement.html">用户协议</a>
+            </div>
+          </footer>
         </main>
       </div>
     </div>
