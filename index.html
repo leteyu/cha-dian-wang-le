@@ -2,11 +2,14 @@
 <html lang="zh-CN">
 <head>
   <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <meta name="color-scheme" content="light dark">
   <title>差点忘了 · 极简学习任务与考试提醒（HarmonyOS NEXT v3.4.2 / Android v5.0.2）</title>
   <meta name="description" content="差点忘了是一款本机运行的学习任务与考试提醒工具：Apple Studio 冷画布上的六色流光液态玻璃卡片、90° 丝滑卡片详情展开、卡包 / 清单 / 全部 / 工具四槽液态玻璃胶囊 Dock、上滑完成、超星学习通只读同步与本地定时提醒。提供 HarmonyOS NEXT（v3.4.2）与 Android 版（v5.0.2）。">
   <meta name="keywords" content="差点忘了,学习通,超星,作业提醒,考试倒计时,任务管理,HarmonyOS NEXT,Android,鸿蒙,液态玻璃,学习任务提醒">
-  <meta name="theme-color" content="#F4F6FA">
+  <meta name="theme-color" id="themeColorMeta" content="#F4F6FA">
+  <meta name="theme-color" media="(prefers-color-scheme: light)" content="#F4F6FA">
+  <meta name="theme-color" media="(prefers-color-scheme: dark)" content="#0A0C12">
   <link rel="canonical" href="https://leteyu.github.io/cha-dian-wang-le/">
   <meta property="og:title" content="差点忘了 · Apple Studio 级极简学习任务与考试提醒">
   <meta property="og:description" content="重要截止，再也不会差点忘了。Apple Studio 冷画布、六色流光液态玻璃卡片、90° 详情展开、四槽胶囊 Dock 与学习通只读同步，数据只存在你的设备上。">
@@ -34,6 +37,8 @@
       try { saved = localStorage.getItem("cdwl-theme"); } catch (e) {}
       var dark = saved ? saved === "dark" : window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches;
       if (dark) document.documentElement.setAttribute("data-theme", "dark");
+      var meta = document.getElementById("themeColorMeta");
+      if (meta) meta.setAttribute("content", dark ? "#0A0C12" : "#F4F6FA");
     })();
   </script>
 </head>
@@ -201,7 +206,7 @@
                     <circle cx="11" cy="11" r="7"></circle>
                     <path d="M21 21l-4.35-4.35"></path>
                   </svg>
-                  <input id="phoneSearchInput" type="search" placeholder="搜索课程、任务或考试…" aria-label="搜索演示任务">
+                  <input id="phoneSearchInput" type="search" enterkeyhint="search" placeholder="搜索课程、任务或考试…" aria-label="搜索演示任务">
                 </div>
                 <span class="phone-multi-btn" aria-hidden="true">多选</span>
               </div>
@@ -244,7 +249,7 @@
                   <button class="sheet-close" id="closeSheetBtn" type="button" aria-label="关闭">×</button>
                 </div>
                 <form id="quickAddForm" class="sheet-form">
-                  <input id="quickAddTitle" type="text" maxlength="28" placeholder="例如：大学物理随堂测验" required>
+                  <input id="quickAddTitle" type="text" maxlength="28" enterkeyhint="done" placeholder="例如：大学物理随堂测验" required>
                   <div class="sheet-row">
                     <select id="quickAddCategory" aria-label="卡片类型">
                       <option value="homework">作业</option>

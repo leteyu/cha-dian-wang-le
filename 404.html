@@ -2,7 +2,11 @@
 <html lang="zh-CN">
 <head>
   <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <meta name="color-scheme" content="light dark">
+  <meta name="theme-color" id="themeColorMeta" content="#F4F6FA">
+  <meta name="theme-color" media="(prefers-color-scheme: light)" content="#F4F6FA">
+  <meta name="theme-color" media="(prefers-color-scheme: dark)" content="#0A0C12">
   <title>页面未找到 · 差点忘了</title>
   <link rel="icon" type="image/svg+xml" href="./assets/app-icon.svg">
   <link rel="stylesheet" href="./styles.css">
@@ -23,6 +27,8 @@
       try { saved = localStorage.getItem("cdwl-theme"); } catch (e) {}
       var dark = saved ? saved === "dark" : window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches;
       if (dark) document.documentElement.setAttribute("data-theme", "dark");
+      var meta = document.getElementById("themeColorMeta");
+      if (meta) meta.setAttribute("content", dark ? "#0A0C12" : "#F4F6FA");
     })();
   </script>
 </body>

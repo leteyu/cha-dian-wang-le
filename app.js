@@ -29,6 +29,10 @@
     if (themeLabel) {
       themeLabel.textContent = theme === "dark" ? "浅色" : "深色";
     }
+    const themeColorMeta = document.getElementById("themeColorMeta");
+    if (themeColorMeta) {
+      themeColorMeta.setAttribute("content", theme === "dark" ? "#0A0C12" : "#F4F6FA");
+    }
     if (persist) {
       try {
         localStorage.setItem("cdwl-theme", theme);
@@ -51,19 +55,34 @@
      ------------------------------------------------------------------------ */
   const menuToggle = document.getElementById("menuToggle");
   const mobileMenu = document.getElementById("mobileMenu");
+  const siteHeader = document.querySelector(".site-header");
+
+  function closeMobileMenu() {
+    if (!mobileMenu || !menuToggle || mobileMenu.hidden) return;
+    mobileMenu.hidden = true;
+    menuToggle.setAttribute("aria-expanded", "false");
+  }
 
   if (menuToggle && mobileMenu) {
-    menuToggle.addEventListener("click", function () {
+    menuToggle.addEventListener("click", function (e) {
+      e.stopPropagation();
       const isOpen = !mobileMenu.hidden;
       mobileMenu.hidden = isOpen;
       menuToggle.setAttribute("aria-expanded", String(!isOpen));
     });
 
     mobileMenu.querySelectorAll("a").forEach(function (link) {
-      link.addEventListener("click", function () {
-        mobileMenu.hidden = true;
-        menuToggle.setAttribute("aria-expanded", "false");
-      });
+      link.addEventListener("click", closeMobileMenu);
+    });
+
+    document.addEventListener("click", function (e) {
+      if (!mobileMenu.hidden && siteHeader && !siteHeader.contains(e.target)) {
+        closeMobileMenu();
+      }
+    });
+
+    document.addEventListener("keydown", function (e) {
+      if (e.key === "Escape") closeMobileMenu();
     });
   }
 

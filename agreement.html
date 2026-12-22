@@ -2,7 +2,11 @@
 <html lang="zh-CN">
 <head>
   <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <meta name="color-scheme" content="light dark">
+  <meta name="theme-color" id="themeColorMeta" content="#F4F6FA">
+  <meta name="theme-color" media="(prefers-color-scheme: light)" content="#F4F6FA">
+  <meta name="theme-color" media="(prefers-color-scheme: dark)" content="#0E1014">
   <title>用户协议 · 差点忘了</title>
   <meta name="description" content="「差点忘了」HarmonyOS NEXT 与 Android 应用用户协议">
   <link rel="icon" type="image/svg+xml" href="./assets/app-icon.svg">
@@ -13,6 +17,8 @@
       try { saved = localStorage.getItem("cdwl-theme"); } catch (e) {}
       var dark = saved ? saved === "dark" : window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches;
       if (dark) document.documentElement.setAttribute("data-theme", "dark");
+      var meta = document.getElementById("themeColorMeta");
+      if (meta) meta.setAttribute("content", dark ? "#0E1014" : "#F4F6FA");
     })();
   </script>
 </head>
