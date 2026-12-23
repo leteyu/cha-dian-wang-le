@@ -91,7 +91,7 @@
       ctaText: "加速下载 APK",
       ctaHref: "https://gh-proxy.com/https://github.com/leteyu/cha-dian-wang-le-app/releases/download/v5.0.4/chadianwangle-v5.0.4-signed.apk",
       calloutIco: "⚡",
-      calloutHtml: "<strong>Android v5.0.4（174 KB）：</strong>SHA-256 <code>c4453618…1e7d</code>，可直接覆盖旧版安装，保留本地任务与设置。",
+      calloutHtml: "<strong>Android v5.0.4（174 KB）：</strong>SHA-256 <code>1c869a3e…5566</code>，可直接覆盖旧版安装，保留本地任务与设置。",
       calloutPText: "一键加速下载",
       calloutPHref: "https://gh-proxy.com/https://github.com/leteyu/cha-dian-wang-le-app/releases/download/v5.0.4/chadianwangle-v5.0.4-signed.apk",
       calloutSText: "查看 Release →",
