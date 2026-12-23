@@ -14,6 +14,6 @@
 
 ## 下载链接
 
-- Android v5.0.3（gh-proxy.com 加速）：https://gh-proxy.com/https://github.com/leteyu/cha-dian-wang-le-app/releases/download/v5.0.3/chadianwangle-v5.0.3-signed.apk
-- Android v5.0.3（GitHub 直链，174 KB，SHA-256 `5ea8bff8…c5b5`）：https://github.com/leteyu/cha-dian-wang-le-app/releases/download/v5.0.3/chadianwangle-v5.0.3-signed.apk
-- HarmonyOS NEXT v3.4.3：https://github.com/leteyu/cha-dian-wang-le-app/tree/main/harmonyos （不分发预签名 HAP，需用 DevEco Studio 自构，华为应用市场筹备中）
+- Android v5.0.4（gh-proxy.com 加速）：https://gh-proxy.com/https://github.com/leteyu/cha-dian-wang-le-app/releases/download/v5.0.4/chadianwangle-v5.0.4-signed.apk
+- Android v5.0.4（GitHub 直链，174 KB，SHA-256 `c4453618…1e7d`）：https://github.com/leteyu/cha-dian-wang-le-app/releases/download/v5.0.4/chadianwangle-v5.0.4-signed.apk
+- HarmonyOS NEXT v3.4.4：https://github.com/leteyu/cha-dian-wang-le-app/tree/main/harmonyos （不分发预签名 HAP，需用 DevEco Studio 自构，华为应用市场筹备中）

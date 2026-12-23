@@ -147,7 +147,7 @@
             <button class="ws-item" data-nav-tab="faq" type="button">
               <span class="ws-ico">?</span>
               <span class="ws-name">常见问题</span>
-              <span class="ws-count">6</span>
+              <span class="ws-count">7</span>
             </button>
           </div>
 
@@ -299,7 +299,7 @@
             <div class="callout-strip">
               <div class="callout-left">
                 <span class="callout-ico" id="calloutIco" aria-hidden="true">⚡</span>
-                <p id="calloutCopy"><strong>Android v5.0.4（174 KB）：</strong>国内网络可用 gh-proxy.com 节点加速下载，直接覆盖旧版即可升级，保留本机数据。</p>
+                <p id="calloutCopy"><strong>Android v5.0.4（174 KB）：</strong>修复同内核同步空响应与多方式登录 Cookie 同步；国内网络可用 gh-proxy.com 节点加速下载，直接覆盖旧版即可升级。</p>
               </div>
               <div class="callout-actions">
                 <a class="btn-obsidian-sm" id="calloutPrimaryBtn" href="https://gh-proxy.com/https://github.com/leteyu/cha-dian-wang-le-app/releases/download/v5.0.4/chadianwangle-v5.0.4-signed.apk" target="_blank" rel="noopener noreferrer">一键加速下载</a>
@@ -321,7 +321,7 @@
                 <button class="itab is-active" data-tab="features" type="button" role="tab" aria-selected="true">技术实现 <span>6</span></button>
                 <button class="itab" data-tab="screens" type="button" role="tab" aria-selected="false">真机截图 <span>3</span></button>
                 <button class="itab" data-tab="releases" type="button" role="tab" aria-selected="false">版本日志 <span>2</span></button>
-                <button class="itab" data-tab="faq" type="button" role="tab" aria-selected="false">常见问题 <span>6</span></button>
+                <button class="itab" data-tab="faq" type="button" role="tab" aria-selected="false">常见问题 <span>7</span></button>
               </div>
 
               <!-- Tab 1: Features (1:1 Workflows Table Rows with 24-Tick Bars + Status Pills) -->
@@ -336,7 +336,7 @@
                     <span class="wf-ico">↻</span>
                     <div class="wf-info">
                       <strong>单 WebView 同内核同步</strong>
-                      <span>Android 复用 cxWebView / 鸿蒙用隐藏 ArkWeb 共用 Cookie 与 TLS 指纹，解决验证后反复弹 9010 的问题</span>
+                      <span>Android 复用 cxWebView、鸿蒙复用隐藏 ArkWeb 共享 TLS 与 Cookie，支持扫码/密码/短信非破坏性 Cookie 同步与 host 隔离</span>
                     </div>
                     <div class="wf-bars" aria-hidden="true">
                       <i class="b"></i><i class="b"></i><i class="b"></i><i class="b"></i><i class="b"></i><i class="b"></i><i class="b"></i><i class="b"></i><i class="b is-lime"></i><i class="b is-lime"></i><i class="b"></i><i class="b"></i><i class="b"></i><i class="b"></i><i class="b"></i><i class="b"></i>
@@ -490,6 +490,10 @@
                   <details class="faq-row">
                     <summary>换手机后怎么迁移数据？</summary>
                     <p>在「设置 → 备份与数据」中导出 JSON 备份，传到新手机导入即可完整恢复。</p>
+                  </details>
+                  <details class="faq-row">
+                    <summary>同步时提示「需完成安全验证」或读取不到课程怎么办？</summary>
+                    <p>请直接升级到 Android v5.0.4（或拉取鸿蒙 v3.4.4 源码），该版本已修复同内核空响应、多方式登录 Cookie 同步与子资源误判问题；若校园网触发 9010，在应用内官方页面完成验证或临时切 4G/5G 后会自动恢复同步。</p>
                   </details>
                   <details class="faq-row">
                     <summary>HarmonyOS 版怎么安装？</summary>
