@@ -2,7 +2,7 @@
 <html lang="zh-CN">
 <head>
   <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover, interactive-widget=resizes-content">
   <meta name="color-scheme" content="light dark">
   <title>差点忘了 · 学习通作业与考试提醒（Android v5.0.5 / HarmonyOS NEXT v3.4.5）</title>
   <meta name="description" content="学习通只读同步与本机提醒工具。Android 为原生 Java + 离线 WebView（174 KB），HarmonyOS NEXT 为 ArkTS / ArkUI 原生工程，数据仅存本机。">
@@ -440,9 +440,9 @@
                       <code>versionCode 505 · 174 KB</code>
                     </div>
                     <ul>
-                      <li><strong>修复同内核同步空响应</strong>：修复 <code>MainActivity.completeBgFetch</code> 返回 <code>bodyText</code> 与前端读取 <code>body</code> 字段不匹配的问题，彻底解决登录后读取 0 门课程与误判登录态失效。</li>
-                      <li><strong>全登录方式 Cookie 互通</strong>：新增非破坏性 <code>syncJarToWebView</code> / <code>syncMissingToWebView</code>，扫码、密码、短信登录后自动同步认证 Cookie 到 WebView，且不清空现有 WAF Cookie。</li>
-                      <li><strong>POST 防呆与状态提示</strong>：修复 <code>POST_PREP</code> 跨域跳转导致的 CORS 失败、WebView 后台休眠唤醒，并在被安全验证拦截时明确提示原因而非显示「读取 0 门课程」。</li>
+                      <li><strong>右上角墨色环形进度圈</strong>：同步进度移至右上角圆形图标外围进度圈（与卡包主色一致、去掉绿色），顶部副标题保持简洁；同步中轻点可查看当前阶段与百分比。</li>
+                      <li><strong>登录后自动回主页</strong>：网页 / 扫码 / 密码 / 短信 4 种方式登录成功后自动关闭设置浮层并回到首页卡包启动首次同步；已登录态点击右上角始终直接触发更新同步。</li>
+                      <li><strong>同内核同步与 Cookie 互通</strong>：修复 <code>completeBgFetch</code> 响应字段不匹配，新增非破坏性 <code>syncJarToWebView</code> 与 <code>POST_PREP</code> 跨域防呆。</li>
                     </ul>
                     <div class="rel-btns">
                       <a class="btn-obsidian-sm" href="https://gh-proxy.com/https://github.com/leteyu/cha-dian-wang-le-app/releases/download/v5.0.5/chadianwangle-v5.0.5-signed.apk" target="_blank" rel="noopener noreferrer">一键加速下载</a>
@@ -456,8 +456,8 @@
                       <code>versionCode 3004005</code>
                     </div>
                     <ul>
-                      <li><strong>按 host 隔离路由 Cookie</strong>：修复 <code>seedWebViewCookies</code> 将 <code>JSESSIONID</code>/<code>route</code>/<code>acw_tc</code> 涂抹到全部子域的问题，并在后台拉取前非破坏性补种缺失的认证 Cookie。</li>
-                      <li><strong>防子资源状态码污染</strong>：<code>onHttpErrorReceive</code> 仅统计 <code>isMainFrame()</code> 主文档错误，防止页面图标/图片 404 误判为主接口失败；同步修复 <code>POST_PREP</code> 跨域跳转与被拦截时的提示文案。</li>
+                      <li><strong>右上角进度圈与登录后回主页</strong>：同步进度改为右上角 <code>ProgressType.Ring</code> 墨色进度圈；已登录点击右上角始终触发更新同步不跳登录页，4 种登录成功后自动回首页卡包。</li>
+                      <li><strong>本机提醒与同内核同步对齐</strong>：提醒对齐隐私同意门禁、16 条有界队列、<code>[类型] 标题</code> 文案与 <code>WantAgent</code> 点击直达；同步按 host 隔离路由 Cookie 并仅统计主文档 HTTP 错误。</li>
                       <li><strong>构建方式</strong>：不分发预签名 HAP，需用 DevEco Studio 打开 <code>harmonyos/</code> 自行签名构建，华为应用市场筹备上架中。</li>
                     </ul>
                     <div class="rel-btns">
